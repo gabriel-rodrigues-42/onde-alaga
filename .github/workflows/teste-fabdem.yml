@@ -3,8 +3,14 @@ on:
   push:
     branches: [teste-fabdem]
 jobs:
-  sondar:
+  oficiais:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: python3 teste/sondar.py
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q shapely geopandas pyogrio
+      - run: python3 scripts/populacao.py
+      - run: python3 scripts/exposicao.py
+      - run: cat site/dados/exposicao.json; python3 -c "import json;[print(f['properties']) for f in json.load(open('site/dados/exposicao.geojson'))['features']]"
