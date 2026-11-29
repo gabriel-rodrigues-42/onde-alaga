@@ -77,30 +77,39 @@ def coluna(df, *nomes):
     return None
 
 
+def achar(url, fundo=3):
+    """Arquivos .zip/.gpkg da UF numa pasta do FTP do IBGE, descendo nas subpastas (BR/, UF/, GO/)."""
+    nomes = listar(url)
+    arquivos = [url + n for n in da_uf(nomes) if not n.endswith("/")]
+    if arquivos or fundo == 0:
+        return arquivos
+    for n in nomes:
+        if n.endswith("/") and (n.strip("/").upper() in ("UF", SIGLA, UF) or n in da_uf(nomes)):
+            arquivos += achar(url + n, fundo - 1)
+    for n in nomes:  # pasta da UF sem a sigla no nome do arquivo
+        if n.endswith("/") and n.strip("/").upper() in (SIGLA, UF):
+            arquivos += [url + n + m for m in listar(url + n) if m.lower().endswith((".zip", ".gpkg"))]
+    return list(dict.fromkeys(arquivos))
+
+
 def setores():
     """Malha de setores da UF com a população (v0001)."""
     for pasta in ("gpkg/", "shp/"):
         try:
-            nomes = listar(ATRIB + pasta)
+            cand = achar(ATRIB + pasta)
         except SystemExit:
             continue
-        print("malha com atributos", pasta, nomes[:40])
-        cand = da_uf(nomes)
-        sub = [n for n in nomes if n.endswith("/")]
-        if not cand and sub:
-            for s in sub:
-                if s.strip("/").upper() in ("UF", SIGLA):
-                    cand = [s + n for n in da_uf(listar(ATRIB + pasta + s))]
+        print("malha com atributos", pasta, cand)
         if cand:
             print("baixando", cand[0])
-            gdf = abrir_gpkg(baixar(ATRIB + pasta + cand[0]), cand[0].split("/")[-1])
+            gdf = abrir_gpkg(baixar(cand[0]), cand[0].split("/")[-1])
+            print("  colunas:", list(gdf.columns)[:40])
             if coluna(gdf, "v0001"):
                 return gdf, f"IBGE, Censo 2022, malha com atributos ({cand[0].split('/')[-1]})"
-            print("  sem v0001; colunas:", list(gdf.columns)[:30])
     # Plano B: malha sem atributos + tabela básica do Brasil
-    nomes = da_uf(listar(MALHA))
+    nomes = achar(MALHA)
     print("malha UF", nomes)
-    gdf = abrir_gpkg(baixar(MALHA + nomes[0]), nomes[0])
+    gdf = abrir_gpkg(baixar(nomes[0]), nomes[0].split("/")[-1])
     nome_b = next(n for n in listar(BASICO) if "basico" in n.lower())
     with zipfile.ZipFile(io.BytesIO(baixar(BASICO + nome_b))) as z:
         csv = next(n for n in z.namelist() if n.lower().endswith(".csv"))
