@@ -1,0 +1,116 @@
+/* Brasil orgânico — tokens do design system
+   Fonte única de cores, formas e tipografia para o site e para as animações.
+   Use sempre as variáveis; nunca escreva uma cor solta numa página. */
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap");
+
+:root {
+  /* Cores da bandeira */
+  --verde: #009c3b;
+  --verde-escuro: #00602a;   /* texto verde sobre fundo claro (contraste AA) */
+  --verde-fundo: #00843a;    /* fundo verde com texto branco (contraste 4,8:1, AA) */
+  --verde-claro: #d6f2df;
+  --whatsapp: #25d366;         /* verde da marca WhatsApp, só no botão de compartilhar */
+  --whatsapp-texto: #0b141a;   /* texto escuro sobre --whatsapp (contraste 10,6:1) */
+  --amarelo: #ffdf00;
+  --amarelo-escuro: #c9a800;
+  --amarelo-claro: #fff6b8;
+  --azul: #002776;
+  --azul-medio: #2f5bb7;
+  --azul-claro: #e6ecf7;
+  --vermelho-fundo: #c62828; /* fundo vermelho com texto branco (contraste 5,6:1, AA): só para ações que fecham ou param */
+  --branco: #ffffff;
+  --branco-vidro: rgba(255, 255, 255, .08); /* cartão claro sobre fundo azul */
+  --branco-vidro-medio: rgba(255, 255, 255, .16); /* botão claro sobre fundo azul */
+  --branco-vidro-forte: rgba(255, 255, 255, .35); /* borda clara sobre fundo azul */
+
+  /* Carro do Desafio Dumont: cores de carro de verdade, com tom sóbrio.
+     Só para ilustração, nunca para texto. */
+  --carro-verde-mata: #2f5d46;
+  --carro-azul-noite: #1f3550;
+  --carro-areia: #c9b99a;
+  --carro-terracota: #a3583b;
+  --carro-prata: #a7adb3;
+  --carro-branco: #eeede8;
+  --carro-amarelo-ipe: #d6a52c;
+  --carro-grafite: #2b2f33;   /* compósito sem pintura: para-choque, caixa de roda, teto */
+  --carro-pneu: #1a1d20;
+  --carro-aro: #8e959d;
+  --carro-aro-claro: #d2d6db;
+  --carro-vidro: #2e3c4c;
+
+  /* Biscoito do aviso de cookies (moldura.css). Só para ilustração, nunca para texto. */
+  --biscoito: #d39a5c;
+  --biscoito-tostado: #a8692f;
+  --chocolate: #4a2a17;
+  --carro-farol: #f6f3e8;
+  --carro-lanterna: #b3261e;
+
+  /* Cores livres: personalização e diversidade (ex.: miniaturas da galeria).
+     Só para ilustração e destaque, nunca para texto. */
+  --livre-coral: #ff7a45;
+  --livre-rosa: #ff5fa2;
+  --livre-roxo: #7b4fd6;
+  --livre-turquesa: #1fb5ad;
+  --livre-terra: #b5651d;
+  /* Versões claras das cores livres: fundo de palco das miniaturas da galeria de propostas. */
+  --livre-coral-claro: #ffe3d6;
+  --livre-turquesa-claro: #d3f2ef;
+  --livre-roxo-claro: #e8dff8;
+
+  /* Logo: G verde, pessoas azuis, estrelas amarelas */
+  --logo-g: var(--verde);
+  --logo-pessoas: var(--azul);
+  --logo-estrelas: var(--amarelo-escuro);
+
+  /* Neutros */
+  --creme: #fbf8ef;          /* fundo padrão: papel, não branco puro */
+  --creme-vidro: rgba(251, 248, 239, .92); /* cabeçalho fixo sobre o conteúdo */
+  --areia: #efe6cf;
+  --texto: #14213d;
+  --texto-suave: #4a5470;
+
+  /* Tipografia */
+  --fonte: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --peso-normal: 400;
+  --peso-forte: 800;
+  --tamanho-1: 13px;
+  --tamanho-2: 15px;
+  --tamanho-3: 18px;
+  --tamanho-4: 22px;
+  --tamanho-5: clamp(28px, 6vw, 40px);
+  --tamanho-6: clamp(32px, 7vw, 48px);
+  --tamanho-numero: clamp(64px, 20vw, 112px); /* número grande do cartão "Apoio nº" (página inicial) */
+  /* Campos de formulário: no iPhone, campo com letra menor que 16px dá zoom
+     na página quando a pessoa toca nele. */
+  --tamanho-campo: 16px;
+  /* Título dentro de cartão estreito (ex.: ideia com botão ao lado). Menor no
+     celular para "Reindustrializar" caber inteiro numa linha de 360px. */
+  --tamanho-titulo-cartao: clamp(24px, 6vw, 40px);
+
+  /* Espaços (escala de 4) */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 56px;
+
+  /* Formas orgânicas: nenhum canto é igual ao outro */
+  --forma-cartao: 28px 34px 30px 26px;
+  --forma-opcao: 18px 22px 20px 16px;
+  --forma-opcao-dentro: 14px 18px 16px 12px; /* opção dentro de uma caixa com --forma-opcao e 4px de folga */
+  --forma-selo: 999px 999px 999px 4px;
+  --forma-pilula: 999px;
+  --forma-bolha-1: 42% 58% 55% 45% / 48% 40% 60% 52%;
+  --forma-bolha-2: 55% 45% 38% 62% / 52% 60% 40% 48%;
+  --forma-bolha-3: 63% 37% 47% 53% / 41% 56% 44% 59%;
+
+  /* Sombras: uma "base" deslocada, como uma peça apoiada na mesa */
+  --sombra-cartao: 0 10px 0 -2px var(--azul-claro), 0 2px 18px rgba(0, 39, 118, .08);
+  --sombra-clay: inset -6px -8px 0 rgba(0, 0, 0, .12), inset 6px 6px 0 rgba(255, 255, 255, .35), 0 8px 0 -2px rgba(0, 0, 0, .12);
+
+  /* Legado: nomes usados nas primeiras páginas */
+  --raio-organico: var(--forma-bolha-1);
+}

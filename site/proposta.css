@@ -1,0 +1,73 @@
+/* Base das páginas de proposta (projetos/*): títulos, capítulos, números, fluxo, críticas e conversa.
+   Cada página carrega este arquivo antes do seu pagina.css e só escreve lá o que é dela.
+   Cores, formas e fontes só por variáveis de tokens.css. */
+main { max-width: 760px; margin: 0 auto; padding: var(--espaco-7) var(--espaco-4); }
+nav a { font-weight: var(--peso-forte); text-decoration: none; color: var(--azul); }
+a { color: var(--azul); }
+h1 { font-size: var(--tamanho-6); line-height: 1.1; color: var(--azul); margin: var(--espaco-4) 0 var(--espaco-3); }
+h2 { font-size: var(--tamanho-5); line-height: 1.15; color: var(--azul); margin: 0 0 var(--espaco-3); }
+h3 { font-size: var(--tamanho-4); color: var(--azul); margin: 0 0 var(--espaco-2); line-height: 1.25; }
+p { margin: 0 0 var(--espaco-3); }
+.lead { font-size: var(--tamanho-3); color: var(--texto-suave); }
+.grande { font-size: var(--tamanho-4); font-weight: var(--peso-forte); line-height: 1.35; }
+.capitulo { margin-top: var(--espaco-7); }
+.ato { display: inline-block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); letter-spacing: .08em; text-transform: uppercase; color: var(--verde-escuro); margin-bottom: var(--espaco-2); }
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.numeros .cartao { padding: var(--espaco-4); }
+.numeros strong { display: block; font-size: var(--tamanho-5); color: var(--verde-escuro); line-height: 1.1; margin-bottom: var(--espaco-1); }
+.fontes { font-size: var(--tamanho-2); color: var(--texto-suave); }
+.numeros .fontes { display: block; margin-top: var(--espaco-2); font-size: var(--tamanho-1); }
+.fluxo { list-style: none; padding: 0; margin: var(--espaco-5) 0 0; position: relative; }
+.fluxo::before { content: ""; position: absolute; left: 27px; top: 20px; bottom: 20px; width: 6px; background: var(--amarelo); border-radius: var(--forma-pilula); }
+.fluxo li { position: relative; display: grid; grid-template-columns: 60px 1fr; gap: var(--espaco-4); align-items: start; padding-bottom: var(--espaco-5); }
+.fluxo li:last-child { padding-bottom: 0; }
+.fluxo .n { width: 60px; height: 60px; display: grid; place-items: center; background: var(--azul); color: var(--branco); font-weight: var(--peso-forte); font-size: var(--tamanho-4); border-radius: var(--forma-bolha-1); box-shadow: var(--sombra-clay); position: relative; }
+.fluxo li:nth-child(even) .n { border-radius: var(--forma-bolha-2); }
+.fluxo strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-top: var(--espaco-2); }
+.fluxo .trava { display: inline-block; margin-top: var(--espaco-2); background: var(--areia); color: var(--texto); font-size: var(--tamanho-1); font-weight: var(--peso-forte); padding: 4px 10px; border-radius: var(--forma-selo); }
+.critica { background: var(--branco); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); margin-top: var(--espaco-4); }
+.critica summary { cursor: pointer; list-style: none; padding: var(--espaco-4) var(--espaco-5); font-weight: var(--peso-forte); color: var(--azul); display: flex; gap: var(--espaco-3); justify-content: space-between; align-items: center; }
+.critica summary::-webkit-details-marker { display: none; }
+.critica summary::after { content: "+"; flex: none; width: 32px; height: 32px; display: grid; place-items: center; background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-1); font-size: var(--tamanho-4); }
+.critica[open] summary::after { content: "−"; }
+.critica summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: var(--forma-opcao); }
+.critica .resposta { padding: 0 var(--espaco-5) var(--espaco-4); }
+.critica .resposta p:last-child { margin-bottom: 0; }
+.conversa { background: var(--amarelo-claro); border-radius: var(--forma-cartao); padding: var(--espaco-6) var(--espaco-5); text-align: center; }
+.conversa p.grande { color: var(--azul); }
+.hashtags { display: flex; flex-wrap: wrap; gap: var(--espaco-2); justify-content: center; margin-top: var(--espaco-4); }
+.hashtag { background: var(--branco); color: var(--verde-escuro); font-weight: var(--peso-forte); padding: 6px 12px; border-radius: var(--forma-selo); }
+.fontes li + li { margin-top: var(--espaco-2); }
+
+/* Aprofundar: a parte técnica guardada num <details class="aprofundar">, um toque para abrir.
+   O título é uma pergunta que dá vontade de abrir; o glossário (.termo + [popover].glossario)
+   explica uma palavra difícil sem sair do texto. */
+.aprofundar { margin: var(--espaco-4) 0 var(--espaco-5); border: 2px dashed var(--azul-claro); border-radius: var(--forma-opcao); background: var(--creme); }
+.aprofundar[open] { border-style: solid; background: var(--branco); }
+.aprofundar > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); padding: var(--espaco-3) var(--espaco-4); min-height: 48px; }
+.aprofundar > summary::-webkit-details-marker { display: none; }
+.aprofundar > summary::after { content: "+"; flex: none; width: 32px; height: 32px; display: grid; place-items: center; background: var(--azul); color: var(--branco); font-weight: var(--peso-forte); font-size: var(--tamanho-4); border-radius: var(--forma-bolha-2); }
+.aprofundar[open] > summary::after { content: "−"; }
+.aprofundar > summary:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+.aprofundar-rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--verde-escuro); }
+.aprofundar-titulo { display: block; font-weight: var(--peso-forte); color: var(--azul); line-height: 1.3; }
+.aprofundar-corpo { padding: 0 var(--espaco-4) var(--espaco-4); }
+.aprofundar-corpo > :first-child { margin-top: 0; }
+.aprofundar-corpo .pior-caso { margin-top: var(--espaco-4); }
+.aprofundar-corpo h3 { margin-top: var(--espaco-4); }
+
+/* Glossário: palavra difícil com explicação de um toque */
+.termo { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted var(--azul-medio); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.termo:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; border-radius: 4px; }
+.glossario { position: fixed; inset: auto var(--espaco-4) calc(var(--barra-altura, 0px) + env(safe-area-inset-bottom, 0px) + var(--espaco-4)); margin: 0 auto; max-width: 480px; border: 0; padding: var(--espaco-5); border-radius: var(--forma-cartao); background: var(--branco); color: var(--texto); box-shadow: var(--sombra-cartao); }
+.glossario::backdrop { background: color-mix(in srgb, var(--azul) 35%, transparent); }
+.glossario strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
+.glossario p { margin: var(--espaco-2) 0 var(--espaco-4); }
+@media (min-width: 720px) { .glossario { bottom: var(--espaco-6); } }
+/* Ao abrir, o conteúdo desce e aparece, e o + gira até virar − */
+@media (prefers-reduced-motion: no-preference) {
+  .aprofundar[open] > .aprofundar-corpo { animation: aprofundar-abre .4s cubic-bezier(.2, .7, .2, 1); }
+  .aprofundar[open] > summary::after { animation: aprofundar-gira .4s ease-out; }
+  @keyframes aprofundar-abre { from { opacity: 0; transform: translateY(-12px); } }
+  @keyframes aprofundar-gira { from { transform: rotate(-180deg); } }
+}

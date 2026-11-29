@@ -1,0 +1,104 @@
+/* Brasil orgânico — componentes base. Depende de tokens.css. */
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--fonte); background: var(--creme); color: var(--texto);
+  line-height: 1.55; min-height: 100vh; overflow-x: clip; /* clip, não hidden: hidden quebra position: sticky */
+}
+
+/* Bolhas de fundo */
+.bolha { position: fixed; z-index: -1; border-radius: var(--forma-bolha-1); pointer-events: none; }
+.bolha.amarela { width: 360px; height: 320px; background: var(--amarelo-claro); top: -130px; right: -110px; }
+.bolha.verde { width: 270px; height: 250px; background: var(--verde-claro); bottom: -95px; left: -85px; border-radius: var(--forma-bolha-2); }
+
+/* Selo */
+.selo {
+  display: inline-block; background: var(--verde-fundo); color: var(--branco);
+  font-weight: var(--peso-forte); font-size: var(--tamanho-1); letter-spacing: .06em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: var(--forma-selo);
+}
+.selo.azul { background: var(--azul); }
+.selo.amarelo { background: var(--amarelo); color: var(--azul); }
+
+/* Destaque de marca-texto amarelo */
+.destaque { font-style: normal; background: linear-gradient(transparent 60%, var(--amarelo) 60%); }
+
+/* Apresentação: foto do Gabriel + texto, no início e no Sobre.
+   Mesma medida e posição nas duas páginas, sem salto ao trocar de uma para a outra. */
+.apresentacao { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); align-items: start; }
+.apresentacao-foto { width: 140px; height: 140px; object-fit: cover; border-radius: var(--forma-bolha-3); box-shadow: var(--sombra-cartao); background: var(--azul-claro); }
+@media (min-width: 720px) {
+  .apresentacao { grid-template-columns: minmax(0, 1fr) 200px; gap: var(--espaco-6); }
+  .apresentacao-foto { width: 200px; height: 200px; grid-column: 2; grid-row: 1; }
+}
+
+/* Cartão */
+.cartao { background: var(--branco); border-radius: var(--forma-cartao); padding: var(--espaco-5); box-shadow: var(--sombra-cartao); }
+/* Links: sublinhado fino e claro, que fica cheio quando o mouse passa ou o teclado foca.
+   No meio do texto o sublinhado fica (WCAG 1.4.1: a cor sozinha não basta para mostrar que é link).
+   Link sozinho com seta (→) usa .link-seta: sem sublinhado, em negrito; a seta já diz que é link. */
+a {
+  text-decoration-thickness: 1px; text-underline-offset: .22em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color .15s;
+}
+a:hover, a:focus-visible { text-decoration-color: currentColor; }
+a:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 4px; }
+.link-seta { text-decoration: none; font-weight: var(--peso-forte); }
+/* Link de voltar ("← Propostas"): seta desenhada, centrada na altura do texto. */
+a:has(> .seta-voltar) { display: inline-flex; align-items: center; gap: .35em; }
+.seta-voltar { width: 1em; height: 1em; flex: none; translate: 0 -.04em; /* centro óptico: meio das maiúsculas, não da linha */ fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.link-seta:hover, .link-seta:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+a.cartao { display: block; text-decoration: none; color: inherit; transition: transform .15s; }
+a.cartao:hover { transform: translateY(-3px); }
+
+/* Botões */
+.botao {
+  font: inherit; font-weight: var(--peso-forte); cursor: pointer; border: none; text-decoration: none; display: inline-block;
+  padding: 12px 20px; border-radius: var(--forma-pilula); background: var(--azul); color: var(--branco);
+}
+.botao.verde { background: var(--verde-fundo); }
+.botao.secundario { background: transparent; color: var(--azul); border: 2px solid var(--azul-claro); }
+.botao:disabled { opacity: .4; cursor: default; }
+.botao:focus-visible, .opcao:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+/* Opção de escolha */
+.opcao {
+  display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: var(--creme); border: 2px solid transparent; padding: 14px 16px; border-radius: var(--forma-opcao);
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.opcao:hover { border-color: var(--verde); transform: translateX(3px); }
+.opcao.marcada { background: #e3f6ea; border-color: var(--verde); font-weight: 700; }
+
+/* Barra de progresso */
+.progresso { height: 10px; background: var(--azul-claro); border-radius: var(--forma-pilula); overflow: hidden; }
+.progresso > div { height: 100%; background: var(--verde); border-radius: var(--forma-pilula); transition: width .3s; }
+.progresso.amarelo > div { background: var(--amarelo); }
+
+/* Caixa de seleção: seta própria, com folga à direita (a seta do navegador ficava colada na borda).
+   Nas páginas, use background-color (não background), senão a seta some. Fundo escuro: --seta-cor: var(--branco). */
+select {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  padding-right: 44px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--seta-cor, var(--azul)) 50%),
+    linear-gradient(135deg, var(--seta-cor, var(--azul)) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+select::-ms-expand { display: none; }
+
+/* Texto curto, uma frase por linha: cartões, explicações e chamadas de 1 a 3 frases.
+   Ponha class="frases" no parágrafo e escreva normal: o moldura.js põe cada frase num
+   <span class="frase"> e cada uma começa em linha nova. Texto corrido longo fica sem. */
+.frases > .frase, .aprofundar-titulo > .frase { display: block; }
+
+/* Revelar ao rolar: o elemento com .revelar aparece quando entra na tela.
+   Quem liga é o moldura.js (põe .visivel). Sem animação com movimento reduzido. */
+.revelar { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.revelar.visivel { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .revelar { opacity: 1; transform: none; transition: none; }
+}
