@@ -34,8 +34,19 @@
 <a class="pular" href="#mapa">Pular para o mapa</a>
 <header class="cabecalho">
   <a class="marca" href="./" aria-label="Onde alaga? Início">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C7 14.5 11 10 16 3Z" fill="var(--azul-medio)"/><path d="M11 20.5c1.4 1.6 3 2.4 5 2.4s3.6-.8 5-2.4" fill="none" stroke="var(--branco)" stroke-width="2.4" stroke-linecap="round"/></svg>
-    Onde alaga?
+    <svg class="logo" viewBox="2 2 56 56" aria-hidden="true" focusable="false">
+      <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="logo-pino" d="M26 54C26 54 8 37 8 23.5a18 18 0 0 1 36 0C44 37 26 54 26 54Z"/>
+        <path class="logo-casa" d="M17.5 25.5 26 18l8.5 7.5M19.5 24v6M32.5 24v6"/>
+        <g class="logo-agua"><path d="M14 33.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0"/><path d="M18 39.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0 3.2-1.6 4.8 0"/></g>
+      </g>
+      <g class="logo-gotas">
+        <path d="M50 6c1.8 2.5 2.9 4 2.9 5.4a2.9 2.9 0 0 1-5.8 0c0-1.4 1.1-2.9 2.9-5.4Z"/>
+        <path d="M54.5 17c1.2 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .8-2 2-3.7Z"/>
+        <path d="M48.5 16c1.2 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .8-2 2-3.7Z"/>
+      </g>
+    </svg>
+    <span class="marca-nome">Onde <span class="marca-destaque">alaga</span>?</span>
   </a>
   <nav aria-label="Seções">
     <a href="#minha-regiao">Minha região</a>
@@ -56,15 +67,19 @@
     <h2 id="t-busca">A sua região alaga?</h2>
     <form id="form-busca" class="form-busca" role="search"
       toolname="buscar_regiao_alagamento"
-      tooldescription="Busca um endereço, rua ou bairro de Goiânia e região e mostra no mapa se a área fica em fundo de vale, os pontos de alagamento conhecidos por perto e a chuva prevista.">
+      tooldescription="Busca um CEP, endereço, rua ou bairro de Goiânia e região e mostra no mapa os pontos de alagamento conhecidos por perto, os moradores em volta, a chuva prevista e o alerta da Defesa Civil.">
       <label for="campo-busca">CEP, rua ou bairro</label>
       <div class="linha-busca">
         <input id="campo-busca" name="q" type="search" autocomplete="postal-code" placeholder="Ex.: 74083-010" required minlength="3" inputmode="text"
           toolparamdescription="CEP, endereço, rua ou bairro em Goiânia ou numa cidade vizinha. Exemplo: 74083-010 ou Av. 90, Setor Sul">
         <button type="submit" class="botao">Buscar</button>
+        <button type="button" id="usar-local" class="botao secundario"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Usar <span class="so-largo">minha&nbsp;</span>localização</button>
       </div>
-      <button type="button" id="usar-local" class="botao secundario">Usar minha localização</button>
     </form>
+    <div class="atalhos" id="atalhos" hidden>
+      <p id="t-atalhos">Não conhece Goiânia? Comece por um dos pontos mais críticos:</p>
+      <ul class="chips" aria-labelledby="t-atalhos"></ul>
+    </div>
     <div id="resultados-busca" class="resultados-busca" aria-live="polite"></div>
     <p class="fontes">O CEP vai direto do seu navegador para o ViaCEP e o OpenStreetMap, só para achar o ponto no mapa. Nada fica guardado aqui. O resultado vale para a região, não para um imóvel.</p>
   </section>
