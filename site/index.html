@@ -33,6 +33,32 @@
 </head>
 <body>
 <a class="pular" href="#mapa">Pular para o mapa</a>
+<!-- Volta para quem veio de gabriel-rodrigues.com (link com ?de=gr ou ?de=gr-en, ou visita vinda do domínio).
+     Quem chega por outro caminho não vê nada. Fica guardado na aba (sessionStorage) enquanto a pessoa navega. -->
+<a class="voltar-site" data-voltar-site href="https://gabriel-rodrigues.com/projetos/cidade-esponja/" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg><span>Voltar para gabriel-rodrigues.com</span></a>
+<script>
+(() => {
+  const chave = "onde-alaga-voltar";
+  let lingua = null;
+  try {
+    const url = new URL(location.href);
+    const de = url.searchParams.get("de");
+    let origem = "";
+    try { origem = new URL(document.referrer).hostname; } catch (e) {}
+    if (de === "gr" || de === "gr-en") lingua = de === "gr-en" ? "en" : "pt";
+    else if (/(^|\.)gabriel-rodrigues\.(com|pages\.dev)$/.test(origem)) lingua = "pt";
+    if (de) { url.searchParams.delete("de"); history.replaceState(history.state, "", url.pathname + url.search + url.hash); }
+    if (lingua) sessionStorage.setItem(chave, lingua); else lingua = sessionStorage.getItem(chave);
+  } catch (e) {}
+  if (!lingua) return;
+  const en = lingua === "en";
+  for (const a of document.querySelectorAll("[data-voltar-site]")) {
+    a.href = "https://gabriel-rodrigues.com/" + (en ? "en/" : "") + "projetos/cidade-esponja/";
+    if (en) { a.lang = "en"; a.querySelector("span").textContent = "Back to gabriel-rodrigues.com"; }
+    a.hidden = false;
+  }
+})();
+</script>
 <header class="cabecalho">
   <a class="marca" href="./" aria-label="Onde alaga? Início">
     <svg class="logo" viewBox="2 2 56 56" aria-hidden="true" focusable="false">
