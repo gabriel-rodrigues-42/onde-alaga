@@ -64,14 +64,32 @@
 
   // Atalhos para quem não conhece Goiânia: os pontos mais críticos, com nome curto, abrem a ficha do ponto.
   const ATALHOS = { "marginal-jamel": "Marginal Botafogo", "vila-redencao": "Vila Redenção", "av-90-areiao": "Avenida 90", "setor-sul": "Setor Sul", "jardim-america": "Jardim América", "marginal-anhanguera": "Marginal na Anhanguera" };
+  // Botões dos atalhos: os mesmos na caixa de baixo da busca e no aviso de localização fora da área.
+  function botoesAtalho() {
+    return Object.keys(ATALHOS).map((id) => OA.D.areas.find((a) => a.id === id)).filter(Boolean)
+      .map((a) => `<li><button type="button" class="chip" data-atalho="${esc(a.id)}"><span class="bola" style="background:${OA.CORES[a.grau]}"></span>${esc(ATALHOS[a.id])}</button></li>`).join("");
+  }
+  // Abre o ponto e leva a pessoa até o mapa, já centrado nele (no computador o mapa fica abaixo da dobra).
+  function abrirAtalho(id) {
+    OA.abrir(id);
+    const suave = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    requestAnimationFrame(() => document.getElementById("mapa").scrollIntoView({ behavior: suave, block: "start" }));
+  }
   function montarAtalhos() {
     const caixa = document.getElementById("atalhos");
     if (!caixa) return;
-    const areas = Object.keys(ATALHOS).map((id) => OA.D.areas.find((a) => a.id === id)).filter(Boolean);
-    if (!areas.length) return;
-    caixa.querySelector("ul").innerHTML = areas.map((a) => `<li><button type="button" class="chip" data-atalho="${esc(a.id)}"><span class="bola" style="background:${OA.CORES[a.grau]}"></span>${esc(ATALHOS[a.id])}</button></li>`).join("");
+    const html = botoesAtalho();
+    if (!html) return;
+    caixa.querySelector("ul").innerHTML = html;
     caixa.hidden = false;
-    caixa.querySelectorAll("[data-atalho]").forEach((b) => b.addEventListener("click", () => OA.abrir(b.dataset.atalho)));
+  }
+  // Um só ouvinte para os atalhos de qualquer lugar da busca.
+  document.querySelector(".busca")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-atalho]");
+    if (b && OA) abrirAtalho(b.dataset.atalho);
+  });
+  function semLocal(msg) {
+    saida.innerHTML = `<div class="sem-local" role="status"><p><strong>${msg}</strong></p>${OA ? `<p>Escolha um dos pontos mais críticos de Goiânia para ver como funciona:</p><ul class="chips">${botoesAtalho()}</ul>` : ""}</div>`;
   }
 
   function classeEm(p) {
@@ -273,11 +291,17 @@
   });
 
   botaoLocal?.addEventListener("click", () => {
-    if (!navigator.geolocation) { saida.innerHTML = `<p>Este navegador não dá a localização. Busque o endereço ou toque no mapa.</p>`; return; }
+    if (!navigator.geolocation) { semLocal("Este navegador não informa a localização."); return; }
     saida.innerHTML = `<p>Pegando a localização…</p>`;
     navigator.geolocation.getCurrentPosition(
-      (pos) => irPara({ nome: "Onde você está", lng: pos.coords.longitude, lat: pos.coords.latitude }),
-      () => { saida.innerHTML = `<p>Não deu para pegar a localização. Busque o endereço ou toque no mapa.</p>`; },
+      (pos) => {
+        const { longitude: lng, latitude: lat } = pos.coords;
+        const dentro = lng >= CAIXA.oeste && lng <= CAIXA.leste && lat >= CAIXA.sul && lat <= CAIXA.norte;
+        if (!dentro) { semLocal("Você não está em Goiânia nem na região, então não há o que mostrar perto de você."); return; }
+        if (!OA) { saida.innerHTML = `<p>O mapa ainda está carregando. Tente de novo em alguns segundos.</p>`; return; }
+        irPara({ nome: "Onde você está", lng, lat });
+      },
+      () => semLocal("Não deu para saber onde você está."),
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
     );
   });
