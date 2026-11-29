@@ -1,32 +1,30 @@
 {
  "data": "2026-11-29",
- "fonte": "OpenStreetMap (ODbL) e triagem de terreno própria (Copernicus GLO-30)",
- "regiao": {
-  "total": {
-   "escola": 231,
-   "saude": 264
-  },
-  "fundo": {
-   "escola": 4,
-   "saude": 4
-  },
-  "beira": {
-   "escola": 0,
-   "saude": 1
-  }
+ "raio": 500,
+ "pontos": 21,
+ "fonte": {
+  "saude": "CNES, Ministério da Saúde (API de dados abertos)",
+  "escola": "OpenStreetMap (ODbL)"
  },
+ "tipos_saude": [
+  "Posto de saúde",
+  "Unidade básica de saúde",
+  "Policlínica",
+  "Hospital geral",
+  "Hospital especializado",
+  "Unidade mista",
+  "Pronto-socorro geral",
+  "Pronto-socorro especializado",
+  "UPA ou pronto atendimento"
+ ],
  "goiania": {
   "total": {
    "escola": 188,
-   "saude": 236
+   "saude": 389
   },
-  "fundo": {
-   "escola": 4,
-   "saude": 4
-  },
-  "beira": {
-   "escola": 0,
-   "saude": 1
+  "perto": {
+   "escola": 18,
+   "saude": 46
   }
  }
 }

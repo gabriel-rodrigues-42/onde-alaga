@@ -1,0 +1,23 @@
+name: Teste da página
+
+# Abre a página num celular e num computador simulados, busca um CEP e confere a ficha, o SMS 40199,
+# a falta de rolagem lateral e de erro de JavaScript. Roda em todo PR e na main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  fumaca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node testes/fumaca.mjs

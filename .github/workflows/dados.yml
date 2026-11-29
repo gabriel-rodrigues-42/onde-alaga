@@ -1,11 +1,11 @@
 name: Dados do mapa
 
-# Baixa do OpenStreetMap as camadas do mapa, refaz a triagem de terreno e conta escolas e
-# unidades de saúde em área baixa. Grava em site/dados/ no mesmo branch.
+# Baixa do OpenStreetMap as camadas do mapa, refaz a triagem de terreno e conta quem mora (Censo 2022)
+# e quem atende (CNES e escolas do OpenStreetMap) perto dos pontos que já alagaram. Grava em site/dados/ no mesmo branch.
+# Sem agendamento: o regulamento do Hack Brasil congela o repositório dos finalistas de 30/11 a
+# 12/12/2026, e um commit automático nesse período poderia desclassificar o projeto.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 9 * * 1"   # toda segunda, 6h17 em Brasília: pega o que mudou no OpenStreetMap
   push:
     paths:
       - scripts/**
@@ -22,6 +22,9 @@ concurrency:
 jobs:
   gerar:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash  # com pipefail: se um script falhar, o tee não esconde o erro
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +34,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar
-        run: pip install -q rasterio scipy numpy shapely
+        run: pip install -q rasterio scipy numpy shapely geopandas pyogrio
 
       - name: Camadas do OpenStreetMap
         run: python3 scripts/baixar_osm.py 2>&1 | tee dados.log
@@ -39,8 +42,16 @@ jobs:
       - name: Triagem de terreno (Copernicus GLO-30)
         run: python3 scripts/analise_terreno.py 2>&1 | tee -a dados.log
 
-      - name: Escolas e unidades de saúde em área baixa
+      - name: Moradores perto dos pontos (IBGE, Censo 2022)
+        run: python3 scripts/populacao.py 2>&1 | tee -a dados.log
+
+      - name: Unidades de saúde (CNES) e escolas perto dos pontos
         run: python3 scripts/exposicao.py 2>&1 | tee -a dados.log
+
+      - name: Outras cidades (prova de que o método roda fora de Goiânia)
+        run: |
+          python3 scripts/outra_cidade.py anapolis "Anápolis" 5201108 GO 2>&1 | tee -a dados.log
+          python3 scripts/outra_cidade.py porto-alegre "Porto Alegre" 4314902 RS 2>&1 | tee -a dados.log
 
       - name: Resumo
         run: |
@@ -56,7 +67,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Dados sem mudança."
           else
-            git commit -m "Atualiza os dados do mapa (OpenStreetMap e triagem de terreno)"
+            git commit -m "Atualiza os dados do mapa (OpenStreetMap, triagem, Censo 2022 e CNES)"
             git pull --rebase
             git push
           fi
