@@ -317,12 +317,12 @@
       if (!cidades.length) return;
       const n = (v) => v.toLocaleString("pt-BR");
       const cartao = (c, extra) => `<li class="cartao"><h4>${esc(c.cidade)} (${esc(c.uf)})</h4>
-        <dl><dt>${n(c.moradores)}</dt><dd>moradores (Censo 2022)</dd><dt>${n(c.setores)}</dt><dd>setores do Censo</dd><dt>${n(c.saude)}</dt><dd>unidades de saúde no CNES</dd></dl>
+        <dl><dt>${n(c.moradores)}</dt><dd>moradores</dd><dt>${n(c.setores)}</dt><dd>setores</dd><dt>${n(c.saude)}</dt><dd>unidades de saúde</dd></dl>
         ${extra}</li>`;
       const goiania = pop && expo ? cartao({ cidade: "Goiânia", uf: "GO", moradores: pop.moradores_municipio, setores: pop.setores || 0, saude: expo.goiania.total.saude },
         `<p class="falta">Com os ${pop.pontos} pontos: ${n(pop.perto_de_algum_ponto)} moradores e ${expo.goiania.perto.saude} unidades de saúde a até ${pop.raio} m.</p>`) : "";
       blocoCidades.innerHTML = `<ul class="lista-cidades">${goiania}${cidades.map((c) => cartao(c, `<p class="falta">Falta: a lista de pontos da Defesa Civil de ${esc(c.cidade)}.</p>`)).join("")}</ul>
-        <p class="fontes">Rodado pelo robô de dados em ${new Date(`${cidades[0].data}T12:00:00`).toLocaleDateString("pt-BR")}, com o mesmo código de Goiânia. Unidades de saúde dos mesmos tipos: postos, UBS, policlínicas, hospitais, prontos-socorros e UPAs.</p>`;
+        <p class="fontes">Rodado pelo robô de dados em ${new Date(`${cidades[0].data}T12:00:00`).toLocaleDateString("pt-BR")}, com o mesmo código de Goiânia. Moradores e setores: IBGE, Censo 2022. Unidades de saúde: CNES, dos mesmos tipos: postos, UBS, policlínicas, hospitais, prontos-socorros e UPAs.</p>`;
     });
   }
 

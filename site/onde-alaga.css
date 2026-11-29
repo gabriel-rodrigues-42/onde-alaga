@@ -132,10 +132,23 @@ main { padding-top: var(--espaco-5); }
 /* E se fosse na sua cidade? */
 .brasil { margin-top: var(--espaco-6); }
 .nacional { padding-left: var(--espaco-4); display: grid; gap: var(--espaco-2); }
-.lista-cidades { list-style: none; padding: 0; margin: 0 0 var(--espaco-3); display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.lista-cidades { list-style: none; padding: 0; margin: 0 0 var(--espaco-3); display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .lista-cidades .cartao h4 { margin: 0 0 var(--espaco-2); font-size: var(--tamanho-3); color: var(--azul); }
 .lista-cidades dl { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-1) var(--espaco-3); margin: 0 0 var(--espaco-2); }
 .lista-cidades dt { font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; text-align: right; }
 .lista-cidades dd { margin: 0; }
 .lista-cidades .falta { background: var(--amarelo-claro); border-radius: var(--forma-opcao); padding: var(--espaco-2) var(--espaco-3); margin: 0; }
 .outras-cidades .fontes { font-size: var(--tamanho-1); }
+.numeros-brasil { grid-template-columns: 1fr; }
+@media (min-width: 600px) { .numeros-brasil { grid-template-columns: repeat(2, 1fr); } }
+.quem-ganha { list-style: none; padding: 0; margin: 0 0 var(--espaco-4); display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.quem-ganha strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
+.escada { list-style: none; padding: 0; margin: 0 0 var(--espaco-4); display: grid; gap: var(--espaco-3); counter-reset: none; }
+.escada li { position: relative; background: var(--branco); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4) var(--espaco-3) 48px; box-shadow: var(--sombra-cartao); }
+.escada li::before { content: ""; position: absolute; left: 16px; top: 18px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--azul-medio); background: var(--branco); }
+.escada li:not(:last-child)::after { content: ""; position: absolute; left: 22px; top: 40px; bottom: calc(-1 * var(--espaco-3) - 18px); border-left: 3px dotted var(--azul-medio); }
+.escada li.feito::before { background: var(--verde-fundo); border-color: var(--verde-fundo); }
+.escada .etapa + strong { margin-top: 2px; }
+.escada strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
+.escada .etapa { display: inline-block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); }
+.escada li.feito .etapa { color: var(--verde-escuro); }

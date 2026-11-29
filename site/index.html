@@ -140,7 +140,8 @@
   <section id="brasil" class="brasil" aria-labelledby="t-brasil">
     <h2 id="t-brasil">E se fosse na sua cidade?</h2>
     <p>Goiânia é o primeiro caso, não o único. Quase toda cidade brasileira já passou por isso, e quase nenhuma mostra onde.</p>
-    <div class="numeros">
+    <div class="numeros numeros-brasil">
+      <div class="cartao"><strong>129,8 milhões</strong>de pessoas afetadas por desastres no Brasil entre 1991 e 2024, com prejuízo acima de US$&nbsp;123 bilhões. <span class="fontes"><a href="https://agencia.fapesp.br/nove-em-cada-dez-cidades-brasileiras-ja-enfrentaram-desastres-climaticos-nas-ultimas-tres-decadas/58646">S2iD e Atlas Digital de Desastres, via Agência FAPESP, 2026</a></span></div>
       <div class="cartao"><strong>91,5%</strong>dos 5.570 municípios registraram pelo menos um desastre entre 1991 e 2024. Inundação, alagamento e enxurrada entram na conta. <span class="fontes"><a href="https://agencia.fapesp.br/nove-em-cada-dez-cidades-brasileiras-ja-enfrentaram-desastres-climaticos-nas-ultimas-tres-decadas/58646">S2iD e Atlas Digital de Desastres, via Agência FAPESP, 2026</a></span></div>
       <div class="cartao"><strong>3.620</strong>alertas de desastre do Cemaden em 2024, o recorde da série. 47% eram de enxurrada e transbordamento de rio e córrego. <span class="fontes"><a href="https://agenciagov.ebc.com.br/noticias/202501/cemaden-registra-recorde-de-alertas-e-mais-de-1-6-mil-ocorrencias-de-desastre-no-brasil-em-2024">Agência Gov, 2025</a></span></div>
       <div class="cartao"><strong>1.295</strong>municípios têm pluviômetro automático do Cemaden. A meta é chegar aos 2.095 considerados de risco. <span class="fontes"><a href="https://jornaldebrasilia.com.br/noticias/brasil/cemaden-expande-rede-de-monitoramento-para-1-295-municipios/">Jornal de Brasília, 2026</a></span></div>
@@ -161,13 +162,22 @@
       <p>Anápolis (GO) e Porto Alegre (RS): o robô de dados já calcula moradores por setor e unidades de saúde. Falta a lista de pontos de cada Defesa Civil.</p>
     </div>
 
-    <h3>Três passos para o mapa crescer</h3>
-    <ol class="fluxo">
-      <li><span class="n">1</span><div><strong>Cada cidade abre a sua lista</strong>A Defesa Civil publica os pontos que alagam numa planilha aberta, com coordenada e data. A lista já existe, então o custo é quase zero. Qualquer pessoa pode pedir pela Lei de Acesso à Informação (Lei 12.527/2011).</div></li>
-      <li><span class="n">2</span><div><strong>Um formato só para o país</strong>Os municípios já registram cada desastre no S2iD, o sistema federal da Defesa Civil. Se cada registro trouxer a coordenada do ponto, o cadastro vira um mapa nacional, sem sistema novo.</div></li>
-      <li><span class="n">3</span><div><strong>Moradores confirmam o que viram</strong>Relato com ponto, data e tipo de alagamento, sem nome nem foto. Só aparece depois de conferido com outro relato, com notícia ou com registro oficial.</div></li>
+    <h3>Quem ganha com o mapa</h3>
+    <ul class="quem-ganha">
+      <li class="cartao"><strong>Quem mora perto</strong>Busca o CEP, vê o que já alagou e passa a receber o alerta da Defesa Civil num toque.</li>
+      <li class="cartao"><strong>A Defesa Civil</strong>Vê quantas pessoas moram em volta de cada ponto e decide por onde começar a obra e o aviso.</li>
+      <li class="cartao"><strong>A saúde</strong>Sabe quais postos e hospitais ficam perto da água, para o acesso na chuva e a vigilância da leptospirose depois dela.</li>
+    </ul>
+
+    <h3>Do bairro ao país</h3>
+    <ol class="escada" aria-label="Etapas para o mapa crescer">
+      <li class="feito"><span class="etapa">Hoje</span><strong>Goiânia, 21 pontos</strong>Os pontos que têm fonte pública, com fichas, Censo e CNES. No ar e com código aberto.</li>
+      <li><span class="etapa">Passo 1</span><strong>Goiânia, 134 pontos</strong>A Defesa Civil publica a lista que já tem, com coordenada e data. Custo quase zero. Qualquer pessoa pode pedir pela Lei de Acesso à Informação (Lei 12.527/2011).</li>
+      <li><span class="etapa">Passo 2</span><strong>Outras cidades</strong>Cada cidade entra com um arquivo de pontos e o código do IBGE. O resto já roda, como em Anápolis e Porto Alegre.</li>
+      <li><span class="etapa">Passo 3</span><strong>Brasil</strong>Os municípios já registram cada desastre no S2iD, o sistema federal da Defesa Civil. Com a coordenada de cada ponto nesse registro, o cadastro vira um mapa nacional, sem sistema novo.</li>
     </ol>
-    <p>O código é aberto (MIT). Para uma cidade nova entrar, basta um arquivo com os pontos e o código do IBGE no robô de dados. <a class="link-seta" href="https://github.com/gabriel-rodrigues-42/onde-alaga#levar-para-outra-cidade">Como levar para outra cidade →</a></p>
+    <p>Em qualquer etapa, moradores podem confirmar o que viram: ponto, data e tipo de alagamento, sem nome nem foto. O relato só aparece depois de conferido com outro relato, com notícia ou com registro oficial.</p>
+    <p>Rodar custa pouco: a página não tem servidor e fica no plano gratuito do GitHub, e os dados são refeitos por um robô também gratuito. O código é aberto (MIT). <a class="link-seta" href="https://github.com/gabriel-rodrigues-42/onde-alaga#levar-para-outra-cidade">Como levar para outra cidade →</a></p>
   </section>
 
   <section id="como-funciona" aria-labelledby="t-metodo">
