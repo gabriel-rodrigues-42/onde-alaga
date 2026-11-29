@@ -16,3 +16,8 @@ jobs:
           curl -s -o cop.tif https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S17_00_W050_00_DEM/Copernicus_DSM_COG_10_S17_00_W050_00_DEM.tif
           echo "== Copernicus (superfície)"; python3 teste/p.py cop.tif && python3 teste/ev.py
           F=$(ls *S17W050*FABDEM*.tif | head -1); echo "== FABDEM $F"; python3 teste/p.py "$F" && python3 teste/ev.py
+  sondar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 teste/sondar.py
