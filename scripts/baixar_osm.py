@@ -1,7 +1,6 @@
-"""Baixa do OpenStreetMap as camadas de apoio do mapa da cidade esponja de Goiânia.
+"""Baixa do OpenStreetMap as camadas de apoio do mapa "Onde alaga?" (Goiânia e região).
 
-Roda no GitHub (workflow dados-cidade-esponja.yml), porque o Overpass e o Nominatim não abrem
-daqui da nuvem. Grava em site/projetos/cidade-esponja/dados/:
+Roda no GitHub Actions (workflow dados.yml). Grava em site/dados/:
 
 - osm.geojson: limite de Goiânia, córregos e rios, Marginal Botafogo, avenidas principais e parques.
   Serve de mapa base reserva quando o mapa base on-line (OpenFreeMap) não carrega.
@@ -9,14 +8,14 @@ daqui da nuvem. Grava em site/projetos/cidade-esponja/dados/:
   O mapa usa a posição aproximada de areas.js quando a busca não acha nada.
 
 Dados © colaboradores do OpenStreetMap, licença ODbL. Uso:
-    python3 scripts/cidade-esponja/baixar_osm.py
+    python3 scripts/baixar_osm.py
 """
 import json, os, re, time, urllib.parse, urllib.request
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PASTA = os.path.join(RAIZ, "site", "projetos", "cidade-esponja")
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PASTA = os.path.join(RAIZ, "site")
 SAIDA = os.path.join(PASTA, "dados")
-AGENTE = "mapa-cidade-esponja/1.0 (script de dados abertos; GitHub Actions)"
+AGENTE = "onde-alaga/1.0 (dados abertos; https://github.com/gabriel-rodrigues-42/onde-alaga)"
 OVERPASS = "https://overpass-api.de/api/interpreter"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 # Caixa de Goiânia (oeste, sul, leste, norte), com folga.
@@ -50,6 +49,14 @@ def simplificar(pts, tol=0.00004):
     """Douglas-Peucker simples, para o arquivo ficar leve no celular."""
     if len(pts) < 3:
         return pts
+    if pts[0] == pts[-1]:
+        # Anel fechado (limite, parque): com início e fim no mesmo ponto, a reta de referência some
+        # e o anel virava 2 pontos. Corta no ponto mais longe do início e simplifica as duas metades.
+        x0, y0 = pts[0]
+        k = max(range(len(pts)), key=lambda i: (pts[i][0] - x0) ** 2 + (pts[i][1] - y0) ** 2)
+        if k in (0, len(pts) - 1):
+            return pts
+        return simplificar(pts[: k + 1], tol)[:-1] + simplificar(pts[k:], tol)
     (x1, y1), (x2, y2) = pts[0], pts[-1]
     dx, dy = x2 - x1, y2 - y1
     n = (dx * dx + dy * dy) ** 0.5 or 1e-12

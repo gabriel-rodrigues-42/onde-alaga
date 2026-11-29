@@ -1,0 +1,62 @@
+name: Dados do mapa
+
+# Baixa do OpenStreetMap as camadas do mapa, refaz a triagem de terreno e conta escolas e
+# unidades de saúde em área baixa. Grava em site/dados/ no mesmo branch.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1"   # toda segunda, 6h17 em Brasília: pega o que mudou no OpenStreetMap
+  push:
+    paths:
+      - scripts/**
+      - site/areas.js
+      - .github/workflows/dados.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar
+        run: pip install -q rasterio scipy numpy shapely
+
+      - name: Camadas do OpenStreetMap
+        run: python3 scripts/baixar_osm.py 2>&1 | tee dados.log
+
+      - name: Triagem de terreno (Copernicus GLO-30)
+        run: python3 scripts/analise_terreno.py 2>&1 | tee -a dados.log
+
+      - name: Escolas e unidades de saúde em área baixa
+        run: python3 scripts/exposicao.py 2>&1 | tee -a dados.log
+
+      - name: Resumo
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -80 dados.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Gravar no branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/dados
+          if git diff --cached --quiet; then
+            echo "Dados sem mudança."
+          else
+            git commit -m "Atualiza os dados do mapa (OpenStreetMap e triagem de terreno)"
+            git pull --rebase
+            git push
+          fi

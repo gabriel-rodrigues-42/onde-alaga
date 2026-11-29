@@ -1,6 +1,6 @@
-"""Análise própria de risco do mapa da cidade esponja: onde a água chega primeiro numa cheia.
+"""Triagem de terreno do mapa "Onde alaga?": onde a água chega primeiro quando um córrego enche.
 
-Método (publicado na página, seção "Como fizemos a análise própria"):
+Método (publicado na página, seção "Como funciona"):
 1. Modelo de terreno: Copernicus GLO-30 (Agência Espacial Europeia, 30 m, licença aberta), baixado
    do repositório público da AWS. É um modelo de superfície: prédios e árvores somam altura, então o
    resultado serve para triagem, não para dizer que uma rua alaga.
@@ -12,9 +12,9 @@ Método (publicado na página, seção "Como fizemos a análise própria"):
    de 2 a 5 m = beira de vale. Só dentro de 500 m de um córrego.
 5. Limpeza: tira manchas menores que 1 hectare e simplifica as bordas para o arquivo ficar leve.
 
-Saída: site/projetos/cidade-esponja/dados/analise.geojson. Uso:
+Saída: site/dados/analise.geojson. Uso:
     pip install rasterio scipy numpy shapely
-    python3 scripts/cidade-esponja/analise_terreno.py
+    python3 scripts/analise_terreno.py
 """
 import json, os, urllib.request
 
@@ -26,9 +26,9 @@ from scipy import ndimage
 from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DADOS = os.path.join(RAIZ, "site", "projetos", "cidade-esponja", "dados")
-CACHE = os.path.join(RAIZ, ".cache", "cidade-esponja")
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DADOS = os.path.join(RAIZ, "site", "dados")
+CACHE = os.path.join(RAIZ, ".cache")
 TILE = "Copernicus_DSM_COG_10_S17_00_W050_00_DEM"
 URL = f"https://copernicus-dem-30m.s3.amazonaws.com/{TILE}/{TILE}.tif"
 # Goiânia e região metropolitana (oeste, sul, leste, norte).

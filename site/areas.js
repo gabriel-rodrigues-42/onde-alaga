@@ -1,4 +1,4 @@
-// Mapa da cidade esponja de Goiânia: os dados das fichas, nos dois idiomas.
+// Onde alaga? Os dados das fichas do mapa de Goiânia, nos dois idiomas.
 // Mudou o português, mude o inglês junto. Todo número tem fonte e ano.
 //
 // - fontes: links reutilizados pelas fichas (t = nome da fonte, com ano).
@@ -9,7 +9,6 @@
 //   dados/posicoes.json. Sem resultado, o mapa usa "pos" (aproximada, [longitude, latitude]).
 //   grau: critico (entre os 10 piores da Defesa Civil, 2025), muito-alto, alto ou medio
 //   (áreas de risco da Defesa Civil, 2025) e evento (alagamento noticiado com data).
-// - marcos: candidatos aos primeiros Marcos da Memória. Ainda não existe placa nem altura medida.
 
 window.CIDADE_ESPONJA = (() => {
   const F = {
@@ -383,35 +382,7 @@ window.CIDADE_ESPONJA = (() => {
     },
   ];
 
-  const marcos = [
-    {
-      id: "marco-jamel", pos: [-49.2438, -16.7016],
-      nome: M("Primeiro marco proposto: Jamel Cecílio", "First proposed marker: Jamel Cecílio"),
-      texto: M(
-        "O ponto aparece nos três temporais confirmados (jan/2025, dez/2025 e nov/2026). Ninguém registrou até onde a água subiu.",
-        "This spot shows up in all three confirmed storms (Jan 2025, Dec 2025 and Nov 2026). Nobody recorded how high the water rose."
-      ),
-      fontes: ["jan2025", "dez2025", "nov2026"],
-    },
-    {
-      id: "marco-av90", pos: [-49.2615, -16.7055],
-      nome: M("Marco proposto: Av. 90", "Proposed marker: Av. 90"),
-      texto: M(
-        "Em 06/12/2025, a água chegou a cerca de meio metro, segundo relato na imprensa. Medida oficial: não existe.",
-        "On 06/12/2025, water reached about half a metre, according to press reports. Official measurement: none."
-      ),
-      fontes: ["dez2025"],
-    },
-    {
-      id: "marco-joao-leite", busca: "Ribeirão João Leite, Goiânia", pos: [-49.235, -16.64],
-      nome: M("Marco proposto: Ribeirão João Leite", "Proposed marker: João Leite stream"),
-      texto: M(
-        "Transbordou em 12–13/01/2025, com 135,5 mm em 24 horas, e isolou bairros. A posição no mapa é aproximada.",
-        "It overflowed on 12–13/01/2025, with 135.5 mm in 24 hours, and cut off neighbourhoods. The map position is approximate."
-      ),
-      fontes: ["jan2025chuva"],
-    },
-  ];
+  const marcos = [];
 
   return { fontes: F, opcoes, areas, marcos };
 })();
