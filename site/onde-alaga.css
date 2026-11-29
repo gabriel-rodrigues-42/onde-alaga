@@ -16,7 +16,7 @@ html { scroll-padding-top: 72px; }
 .logo-pino { stroke: var(--verde); }
 .logo-casa { stroke: var(--azul); }
 .logo-agua { stroke: var(--azul-medio); }
-.logo-gotas { fill: var(--amarelo-escuro); }
+.logo-gotas { fill: var(--azul-medio); }
 .marca-nome { white-space: nowrap; letter-spacing: -.01em; }
 .marca-destaque { background: linear-gradient(transparent 58%, var(--amarelo) 58%, var(--amarelo) 92%, transparent 92%); padding: 0 1px; }
 /* Ao tocar no logo, a água sobe e desce e as gotas caem (sem animação com movimento reduzido). */
@@ -174,8 +174,12 @@ main { padding-top: var(--espaco-5); }
 .escada li.feito .etapa { color: var(--verde-escuro); }
 /* Atalhos para quem não conhece a cidade */
 .atalhos p { margin: 0 0 var(--espaco-2); font-weight: var(--peso-forte); color: var(--azul); font-size: var(--tamanho-2); }
-.atalhos .chips { list-style: none; padding: 0; margin: 0 0 var(--espaco-3); display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-.atalhos .chip { display: inline-flex; align-items: center; gap: 6px; }
+/* Atalhos: grade alinhada, 2 colunas no celular (3 linhas) e 3 no computador (2 linhas). */
+.atalhos .chips, .sem-local .chips { list-style: none; padding: 0; margin: 0 0 var(--espaco-3); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-2); }
+@media (min-width: 720px) { .atalhos .chips, .sem-local .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.atalhos .chip, .sem-local .chip { display: flex; width: 100%; height: 100%; align-items: center; gap: 8px; text-align: left; line-height: 1.2; }
+.sem-local { background: var(--amarelo-claro); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4) var(--espaco-1); }
+.sem-local p { margin: 0 0 var(--espaco-2); }
 
 /* Ficha do ponto: partes com ícone e números em destaque */
 .ficha .resumo strong, .opcao-oque strong, .opcao-partes strong:not(.rotulo), .linha-tempo strong { color: var(--azul); }
@@ -189,3 +193,5 @@ main { padding-top: var(--espaco-5); }
 .linha-tempo li::before { content: ""; position: absolute; left: calc(-1 * var(--espaco-4) - 8px); top: 4px; width: 13px; height: 13px; border-radius: 50%; background: var(--livre-coral); border: 2px solid var(--branco); }
 .evento-data { font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--texto-suave); font-variant-numeric: tabular-nums; }
 @media (max-width: 379px) { .linha-busca { grid-template-columns: 1fr; } }
+.busca:has(.sem-local) #atalhos { display: none; }
+@media (max-width: 719px) { .atalhos .chip, .sem-local .chip { padding: 8px 10px; gap: 6px; } }
