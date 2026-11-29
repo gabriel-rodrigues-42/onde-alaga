@@ -18,17 +18,54 @@ html { scroll-padding-top: 72px; }
 .logo-agua { stroke: var(--azul-medio); }
 .logo-gotas { fill: var(--azul-medio); }
 .marca-nome { white-space: nowrap; letter-spacing: -.01em; }
-.marca-destaque { background: linear-gradient(transparent 58%, var(--amarelo) 58%, var(--amarelo) 92%, transparent 92%); padding: 0 1px; }
-/* Ao tocar no logo, a água sobe e desce e as gotas caem (sem animação com movimento reduzido). */
+/* Marca-texto azul-água no "alaga" (logo e h1): ao clicar no logo, a água sobe até o topo da palavra e depois escoa. */
+.marca-destaque,
+h1 .destaque {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  background: none;
+  padding: 0 3px;
+  border-radius: 6px;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.marca-destaque::before,
+h1 .destaque::before {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  height: 36%;
+  z-index: -1;
+  background: var(--agua-destaque);
+  border-radius: 42% 46% 4px 4px / 6px 6px 4px 4px;
+  transform-origin: bottom center;
+}
+/* Ao tocar no logo, a água sobe e desce, as gotas caem e o "alaga" enche de água até o topo. */
 @media (prefers-reduced-motion: no-preference) {
   .logo g, .logo path { transform-box: fill-box; }
   .marca:hover .logo-agua, .logo[data-anima] .logo-agua { animation: logo-onda .9s ease-in-out; }
   .marca:hover .logo-gotas path, .logo[data-anima] .logo-gotas path { animation: logo-gota .6s ease-in backwards; }
   .marca:hover .logo-gotas path:nth-child(2), .logo[data-anima] .logo-gotas path:nth-child(2) { animation-delay: .15s; }
   .marca:hover .logo-gotas path:nth-child(3), .logo[data-anima] .logo-gotas path:nth-child(3) { animation-delay: .3s; }
+  .marca-destaque[data-alagando]::before,
+  h1 .destaque[data-alagando]::before {
+    animation: alagar-texto 2.2s cubic-bezier(.32, .05, .24, 1);
+  }
 }
 @keyframes logo-onda { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-4px); } }
 @keyframes logo-gota { 0% { transform: translateY(-6px); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0); } }
+@keyframes alagar-texto {
+  0% { height: 36%; border-radius: 42% 46% 4px 4px / 6px 6px 4px 4px; }
+  18% { height: 58%; border-radius: 52% 38% 4px 4px / 10px 8px 4px 4px; }
+  36% { height: 84%; border-radius: 36% 54% 4px 4px / 9px 11px 4px 4px; }
+  52% { height: 104%; border-radius: 6px; }
+  68% { height: 104%; border-radius: 6px; }
+  85% { height: 56%; border-radius: 48% 40% 4px 4px / 8px 9px 4px 4px; }
+  100% { height: 36%; border-radius: 42% 46% 4px 4px / 6px 6px 4px 4px; }
+}
 .cabecalho nav { display: flex; gap: var(--espaco-1); }
 .cabecalho nav a { font-size: var(--tamanho-2); padding: var(--espaco-2); border-radius: var(--forma-pilula); min-height: 44px; display: inline-flex; align-items: center; }
 .cabecalho nav a:hover { background: var(--azul-claro); }

@@ -190,4 +190,28 @@
     e.preventDefault();
     abrirVideo(link.dataset.videoId, link.href);
   });
+
+  // ---------- 4. Toque no ícone/logo: a água sobe e alaga a palavra "alaga" até o topo ----------
+  let timerAlagar = 0;
+  const marca = document.querySelector("a.marca");
+  marca?.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    if (window.scrollY > 10) {
+      window.scrollTo({ top: 0, behavior: reduzido() ? "auto" : "smooth" });
+    }
+    const logo = marca.querySelector(".logo");
+    const alvos = document.querySelectorAll(".marca-destaque, h1 .destaque");
+    logo?.removeAttribute("data-anima");
+    alvos.forEach((el) => el.removeAttribute("data-alagando"));
+    // Força reflow para reiniciar a animação a cada clique
+    void marca.offsetWidth;
+    logo?.setAttribute("data-anima", "");
+    alvos.forEach((el) => el.setAttribute("data-alagando", ""));
+    clearTimeout(timerAlagar);
+    timerAlagar = window.setTimeout(() => {
+      logo?.removeAttribute("data-anima");
+      alvos.forEach((el) => el.removeAttribute("data-alagando"));
+    }, 2300);
+  });
 })();
