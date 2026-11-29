@@ -327,18 +327,13 @@
       if (!pop && !lista.length) return;
       const n = (v) => v.toLocaleString("pt-BR");
       const pct = (v) => `${v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
-      const ICONES = {
-        gente: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/>',
-        saude: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
-      };
-      const iconeNumero = (k) => `<span class="numero-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONES[k]}</svg></span>`;
       const medidor = (p, leg) => `<div class="medidor" role="img" aria-label="${esc(leg)}"><span style="--p:${Math.max(p, 1.5).toFixed(1)}%"></span></div><p class="medidor-legenda" aria-hidden="true">${esc(leg)}</p>`;
       const item = (f) => `<li><span class="bola ${f.properties.tipo === "escola" ? "escola" : "saude"}"></span><span>${esc(f.properties.nome)}<small>${esc(f.properties.detalhe || "")} · ${f.properties.distancia != null ? `${n(f.properties.distancia)} m de` : "perto de"} ${esc((window.CIDADE_ESPONJA?.areas || []).find((a) => a.id === f.properties.ponto)?.nome.pt || "um ponto que alagou")}</small></span></li>`;
       const data = resumo ? new Date(`${resumo.data}T12:00:00`).toLocaleDateString("pt-BR") : "";
       blocoExposicao.innerHTML = `
         <h3>Quem mora e quem atende perto dos pontos que alagam</h3>
-        ${pop ? `<div class="numeros"><div class="cartao numero" data-cor="roxo"><p class="numero-topo">${iconeNumero("gente")}Moradores perto</p><strong>${n(pop.perto_de_algum_ponto)}</strong><p class="numero-texto">pessoas moram a até ${pop.raio} metros de um dos ${pop.pontos} pontos conhecidos.</p>${medidor(pop.perto_de_algum_ponto / pop.moradores_municipio * 100, `${pct(pop.perto_de_algum_ponto / pop.moradores_municipio * 100)} dos ${n(pop.moradores_municipio)} moradores de Goiânia`)}<p class="fontes"><a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html">IBGE, Censo 2022</a>, conta nossa</p></div>
-          ${resumo ? `<div class="cartao numero" data-cor="verde"><p class="numero-topo">${iconeNumero("saude")}Saúde perto</p><strong>${saude.length}</strong><p class="numero-texto">unidades de saúde do SUS e particulares ficam a até ${resumo.raio} metros de um ponto que alagou: postos, UBS, policlínicas, UPAs e hospitais.</p>${resumo.goiania?.total?.saude ? medidor(saude.length / resumo.goiania.total.saude * 100, `${saude.length} de ${n(resumo.goiania.total.saude)} unidades de Goiânia (${pct(saude.length / resumo.goiania.total.saude * 100)})`) : ""}<p class="fontes"><a href="https://cnes.datasus.gov.br/">CNES, Ministério da Saúde</a></p></div>` : ""}</div>
+        ${pop ? `<div class="numeros"><div class="cartao numero"><strong>${n(pop.perto_de_algum_ponto)}</strong><p class="numero-texto">pessoas moram a até ${pop.raio} metros de um dos ${pop.pontos} pontos conhecidos.</p>${medidor(pop.perto_de_algum_ponto / pop.moradores_municipio * 100, `${pct(pop.perto_de_algum_ponto / pop.moradores_municipio * 100)} dos ${n(pop.moradores_municipio)} moradores de Goiânia`)}<p class="fontes"><a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html">IBGE, Censo 2022</a>, conta nossa</p></div>
+          ${resumo ? `<div class="cartao numero"><strong>${saude.length}</strong><p class="numero-texto">unidades de saúde do SUS e particulares ficam a até ${resumo.raio} metros de um ponto que alagou: postos, UBS, policlínicas, UPAs e hospitais.</p>${resumo.goiania?.total?.saude ? medidor(saude.length / resumo.goiania.total.saude * 100, `${saude.length} de ${n(resumo.goiania.total.saude)} unidades de Goiânia (${pct(saude.length / resumo.goiania.total.saude * 100)})`) : ""}<p class="fontes"><a href="https://cnes.datasus.gov.br/">CNES, Ministério da Saúde</a></p></div>` : ""}</div>
           <p>O Serviço Geológico do Brasil contou 6.464 pessoas nos setores de risco mapeados em campo. A nossa conta é outra: mede quem mora em volta dos pontos que já alagaram, onde a rua fecha e a água entra no caminho de casa.</p>` : ""}
         ${saude.length ? `<details class="lista"><summary>Ver as ${saude.length} unidades de saúde</summary><ul class="lista-exposicao">${saude.map(item).join("")}</ul></details>` : ""}
         ${escolas.length ? `<details class="lista"><summary>Ver as ${escolas.length} escolas e creches</summary><ul class="lista-exposicao">${escolas.map(item).join("")}</ul></details>` : ""}
@@ -361,7 +356,7 @@
       if (!cidades.length) return;
       const n = (v) => v.toLocaleString("pt-BR");
       const cartao = (c, extra) => `<li class="cartao"><h4>${esc(c.cidade)} (${esc(c.uf)})</h4>
-        <dl><dt>${n(c.moradores)}</dt><dd>moradores</dd><dt>${n(c.setores)}</dt><dd>setores</dd><dt>${n(c.saude)}</dt><dd>unidades de saúde</dd></dl>
+        <dl><dt>Moradores</dt><dd>${n(c.moradores)}</dd><dt>Setores do Censo</dt><dd>${n(c.setores)}</dd><dt>Unidades de saúde</dt><dd>${n(c.saude)}</dd></dl>
         ${extra}</li>`;
       const goiania = pop && expo ? cartao({ cidade: "Goiânia", uf: "GO", moradores: pop.moradores_municipio, setores: pop.setores || 0, saude: expo.goiania.total.saude },
         `<p class="falta">Com os ${pop.pontos} pontos: ${n(pop.perto_de_algum_ponto)} moradores e ${expo.goiania.perto.saude} unidades de saúde a até ${pop.raio} m.</p>`) : "";
