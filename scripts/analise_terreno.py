@@ -16,11 +16,12 @@ Saída: site/dados/analise.geojson. Uso:
     pip install rasterio scipy numpy shapely
     python3 scripts/analise_terreno.py
 """
-import json, os, urllib.request
+import json, math, os, urllib.request
 
 import numpy as np
 import rasterio
 from rasterio import features, windows
+from rasterio.merge import merge
 from rasterio.transform import rowcol
 from scipy import ndimage
 from shapely.geometry import shape, mapping
@@ -29,29 +30,51 @@ from shapely.ops import unary_union
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "site", "dados")
 CACHE = os.path.join(RAIZ, ".cache")
-TILE = "Copernicus_DSM_COG_10_S17_00_W050_00_DEM"
-URL = f"https://copernicus-dem-30m.s3.amazonaws.com/{TILE}/{TILE}.tif"
-# Goiânia e região metropolitana (oeste, sul, leste, norte).
-CAIXA = (-49.55, -16.85, -49.05, -16.45)
+BALDE = "https://copernicus-dem-30m.s3.amazonaws.com"
+# Caixa (oeste, sul, leste, norte): Goiânia e região metropolitana. Para outra cidade, mude a
+# variável de ambiente CAIXA, igual à de baixar_osm.py.
+CAIXA = tuple(float(v) for v in os.environ.get("CAIXA", "-49.55,-16.85,-49.05,-16.45").split(","))
 LIMITES = [(2, "fundo"), (5, "beira")]
 DIST_MAX_M = 500
 AREA_MIN_HA = 1.0
 
 
+def nome_tile(lat, lon):
+    """Nome do quadrado de 1 grau do Copernicus pelo canto sudoeste (ex.: S17_00_W050_00)."""
+    ns = f"{'N' if lat >= 0 else 'S'}{abs(lat):02d}"
+    lo = f"{'E' if lon >= 0 else 'W'}{abs(lon):03d}"
+    return f"Copernicus_DSM_COG_10_{ns}_00_{lo}_00_DEM"
+
+
 def baixar():
+    """Baixa os quadrados de 1 grau que cobrem a caixa (a cidade pode cair na divisa de dois)."""
     os.makedirs(CACHE, exist_ok=True)
-    destino = os.path.join(CACHE, f"{TILE}.tif")
-    if not os.path.exists(destino):
-        print(f"Baixando {URL}")
-        urllib.request.urlretrieve(URL, destino)
-    return destino
+    oeste, sul, leste, norte = CAIXA
+    arquivos = []
+    for lat in range(math.floor(sul), math.ceil(norte)):
+        for lon in range(math.floor(oeste), math.ceil(leste)):
+            tile = nome_tile(lat, lon)
+            destino = os.path.join(CACHE, f"{tile}.tif")
+            if not os.path.exists(destino):
+                print(f"Baixando {tile}")
+                urllib.request.urlretrieve(f"{BALDE}/{tile}/{tile}.tif", destino)
+            arquivos.append(destino)
+    return arquivos
 
 
 def main():
-    with rasterio.open(baixar()) as src:
-        jan = windows.from_bounds(*CAIXA, transform=src.transform).round_offsets().round_lengths()
-        dem = src.read(1, window=jan).astype("float32")
-        tr = src.window_transform(jan)
+    arquivos = baixar()
+    if len(arquivos) == 1:
+        with rasterio.open(arquivos[0]) as src:
+            jan = windows.from_bounds(*CAIXA, transform=src.transform).round_offsets().round_lengths()
+            dem = src.read(1, window=jan).astype("float32")
+            tr = src.window_transform(jan)
+    else:
+        fontes = [rasterio.open(a) for a in arquivos]
+        mosaico, tr = merge(fontes, bounds=CAIXA)
+        dem = mosaico[0].astype("float32")
+        for f in fontes:
+            f.close()
     print(f"Terreno: {dem.shape[1]} x {dem.shape[0]} células")
 
     osm = json.load(open(os.path.join(DADOS, "osm.geojson"), encoding="utf-8"))

@@ -18,8 +18,10 @@ SAIDA = os.path.join(PASTA, "dados")
 AGENTE = "onde-alaga/1.0 (dados abertos; https://github.com/gabriel-rodrigues-42/onde-alaga)"
 OVERPASS = "https://overpass-api.de/api/interpreter"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
-# Caixa de Goiânia (oeste, sul, leste, norte), com folga.
-CAIXA = (-49.55, -16.85, -49.05, -16.45)
+# Cidade e caixa (oeste, sul, leste, norte). Para outra cidade, mude as variáveis de ambiente
+# CIDADE e CAIXA (ex.: CIDADE="Anápolis" CAIXA="-49.05,-16.42,-48.85,-16.22").
+CIDADE = os.environ.get("CIDADE", "Goiânia")
+CAIXA = tuple(float(v) for v in os.environ.get("CAIXA", "-49.55,-16.85,-49.05,-16.45").split(","))
 
 PARQUES = "Jardim Botânico|Areião|Linear|Zoológico|Buritis|Botafogo|Mutirama|Flamboyant|Lago das Rosas|Vaca Brava|Cascavel|Macambira"
 
@@ -37,7 +39,7 @@ def pedir(url, dados=None, tentativas=4):
 
 
 def overpass(consulta):
-    q = f"[out:json][timeout:170];area[\"name\"=\"Goiânia\"][\"admin_level\"=\"8\"]->.gyn;{consulta}"
+    q = f"[out:json][timeout:170];area[\"name\"=\"{CIDADE}\"][\"admin_level\"=\"8\"]->.gyn;{consulta}"
     return pedir(OVERPASS, urllib.parse.urlencode({"data": q}).encode())["elements"]
 
 
@@ -109,8 +111,8 @@ def feicao(tipo, geom, props):
 def camadas():
     feicoes = []
 
-    print("Limite de Goiânia")
-    for el in overpass('rel["name"="Goiânia"]["admin_level"="8"]["boundary"="administrative"];out geom;'):
+    print(f"Limite de {CIDADE}")
+    for el in overpass(f'rel["name"="{CIDADE}"]["admin_level"="8"]["boundary"="administrative"];out geom;'):
         trechos = [[r5(p) for p in m.get("geometry", [])] for m in el.get("members", []) if m.get("role") == "outer"]
         for anel in costurar(trechos):
             feicoes.append(feicao("Polygon", [simplificar(anel, 0.0003)], {"camada": "limite"}))

@@ -1,0 +1,118 @@
+/* Onde alaga? O que é só deste projeto: cabeçalho, rodapé, busca, ficha da região, chuva e exposição.
+   Cores, formas e fontes só por variáveis de tokens.css. */
+html { scroll-padding-top: 72px; }
+
+.pular { position: absolute; left: var(--espaco-4); top: -100px; z-index: 10; background: var(--azul); color: var(--branco); padding: var(--espaco-2) var(--espaco-4); border-radius: var(--forma-pilula); font-weight: var(--peso-forte); }
+.pular:focus { top: var(--espaco-2); }
+
+/* Cabeçalho fixo e simples */
+.cabecalho {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3);
+  padding: var(--espaco-2) var(--espaco-4); background: var(--creme-vidro); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--azul-claro);
+}
+.marca { display: inline-flex; align-items: center; gap: var(--espaco-2); font-weight: 900; font-size: var(--tamanho-3); color: var(--azul); text-decoration: none; min-height: 44px; }
+.marca svg { width: 28px; height: 28px; }
+.cabecalho nav { display: flex; gap: var(--espaco-1); }
+.cabecalho nav a { font-size: var(--tamanho-2); padding: var(--espaco-2); border-radius: var(--forma-pilula); min-height: 44px; display: inline-flex; align-items: center; }
+.cabecalho nav a:hover { background: var(--azul-claro); }
+@media (max-width: 520px) { .cabecalho nav a[href="#como-funciona"] { display: none; } }
+@media (max-width: 360px) { .cabecalho nav a[href="#chuva-hoje"] { display: none; } }
+
+main { padding-top: var(--espaco-5); }
+
+/* Busca */
+.busca { margin: 0 auto var(--espaco-5); }
+.busca h2 { margin: 0 0 var(--espaco-3); font-size: var(--tamanho-4); }
+.form-busca label { display: block; font-weight: var(--peso-forte); color: var(--azul); margin-bottom: var(--espaco-1); }
+.linha-busca { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
+.linha-busca input {
+  flex: 1; min-width: 0; font: inherit; font-size: var(--tamanho-campo); padding: 12px 16px; min-height: 48px;
+  border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula); background-color: var(--creme); color: var(--texto);
+}
+.linha-busca input:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.linha-busca .botao { flex: none; min-height: 48px; }
+.form-busca .botao.secundario { min-height: 44px; }
+.resultados-busca:empty { display: none; }
+.resultados-busca { margin-top: var(--espaco-3); }
+.opcoes-busca { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--espaco-2); }
+.busca > .fontes { margin: var(--espaco-3) 0 0; font-size: var(--tamanho-1); }
+
+/* Ficha da região */
+.selo-grau.regiao-fundo { background: var(--azul-medio); color: var(--branco); }
+.selo-grau.regiao-fundo::before { background: var(--branco); }
+.selo-grau.regiao-beira { background: var(--azul-claro); color: var(--azul); }
+.selo-grau.regiao-beira::before { background: var(--azul-medio); opacity: .5; }
+.selo-grau.regiao-fora { background: var(--verde-claro); color: var(--verde-escuro); }
+.selo-grau.regiao-fora::before { background: var(--verde-fundo); }
+.perto { list-style: none; padding: 0; margin: 0 0 var(--espaco-3); display: grid; gap: var(--espaco-1); }
+.perto button {
+  width: 100%; font: inherit; text-align: left; cursor: pointer; background: var(--creme); border: 2px solid transparent; color: var(--texto);
+  border-radius: var(--forma-opcao); padding: 10px 12px; display: flex; gap: var(--espaco-2); align-items: center; min-height: 44px;
+}
+.perto button small { display: block; color: var(--texto-suave); }
+.perto button:hover { border-color: var(--azul-claro); }
+.perto button:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.alerta-sms { background: var(--amarelo-claro); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); margin: var(--espaco-3) 0; }
+.alerta-titulo { display: block; color: var(--azul); }
+.alerta-sms p { margin: var(--espaco-1) 0 0; }
+.chuva-ficha { background: var(--azul-claro); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4); }
+
+/* Pino do ponto buscado */
+.pino { width: 28px; height: 36px; pointer-events: none; }
+.pino::before {
+  content: ""; position: absolute; left: 2px; top: 0; width: 24px; height: 24px; background: var(--azul);
+  border: 3px solid var(--branco); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+}
+
+.bola.escola { background: var(--amarelo-escuro); }
+
+/* Chuva prevista */
+.chuva { margin: var(--espaco-6) auto 0; }
+.chuva h2 { margin: 0 0 var(--espaco-3); font-size: var(--tamanho-4); }
+.chuva-titulo { font-weight: var(--peso-forte); color: var(--azul); font-size: var(--tamanho-3); }
+.chuva-titulo.forte { color: var(--branco); background: var(--vermelho-fundo); border-radius: var(--forma-opcao); padding: var(--espaco-2) var(--espaco-4); }
+.grafico-chuva { position: relative; margin: var(--espaco-3) 0; }
+.grafico-chuva svg { display: block; width: 100%; height: auto; overflow: visible; }
+.grafico-chuva .grade { stroke: var(--azul-claro); stroke-width: 1; }
+.grafico-chuva .eixo { font-size: 10px; fill: var(--texto-suave); font-family: var(--fonte); }
+.grafico-chuva .barra { fill: var(--azul-medio); }
+.grafico-chuva .barra.forte { fill: var(--azul); }
+.grafico-chuva .zero { stroke: var(--azul-claro); stroke-width: 2; stroke-linecap: round; }
+.grafico-chuva .alvo { fill: transparent; cursor: pointer; }
+.grafico-chuva .hora:focus { outline: none; }
+.grafico-chuva .hora.ativa .alvo { fill: var(--azul-claro); opacity: .5; }
+.grafico-chuva .limite { stroke: var(--vermelho-fundo); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.grafico-chuva .limite-rotulo { font-size: 10px; fill: var(--texto); font-weight: var(--peso-forte); font-family: var(--fonte); }
+.grafico-chuva .dica {
+  position: absolute; top: -8px; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
+  background: var(--texto); color: var(--branco); font-size: var(--tamanho-1); padding: 6px 10px; border-radius: var(--forma-opcao);
+}
+.tabela-chuva summary { cursor: pointer; font-weight: var(--peso-forte); color: var(--azul); min-height: 44px; display: flex; align-items: center; }
+.tabela-chuva table { border-collapse: collapse; font-size: var(--tamanho-2); margin-bottom: var(--espaco-3); }
+.tabela-chuva th, .tabela-chuva td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--azul-claro); }
+.chuva .fontes { font-size: var(--tamanho-1); margin: 0; }
+
+/* Quem fica em área baixa */
+.exposicao { margin: 0 auto var(--espaco-4); }
+.exposicao .numeros { margin-top: 0; }
+.exposicao .fontes { font-size: var(--tamanho-1); }
+
+/* Fluxo do "Como funciona": texto do passo logo abaixo do título */
+.fluxo li > div { padding-top: var(--espaco-1); }
+
+/* Rodapé */
+.rodape { max-width: 760px; margin: 0 auto; padding: var(--espaco-5) var(--espaco-4) var(--espaco-7); font-size: var(--tamanho-2); color: var(--texto-suave); border-top: 2px dashed var(--azul-claro); }
+.rodape a { color: var(--azul); }
+
+/* Camadas numa linha só no celular, com rolagem dentro da faixa (a página não rola de lado) */
+@media (max-width: 719px) {
+  .bloco-mapa > .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--espaco-4)); padding: 2px var(--espaco-4) var(--espaco-2); scrollbar-width: none; }
+  .bloco-mapa > .chips::-webkit-scrollbar { display: none; }
+  .bloco-mapa > .chips .chip { flex: none; }
+}
+.lista-exposicao { list-style: none; padding: 0; margin: 0 0 var(--espaco-3); display: grid; gap: var(--espaco-2); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.lista-exposicao li { display: flex; gap: var(--espaco-2); align-items: center; background: var(--branco); border-radius: var(--forma-opcao); padding: 10px 12px; box-shadow: var(--sombra-cartao); }
+.lista-exposicao small { display: block; color: var(--texto-suave); font-size: var(--tamanho-1); }
+.bola.saude { background: var(--verde-fundo); }
+.fluxo { margin-bottom: var(--espaco-5); }

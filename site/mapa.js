@@ -1,4 +1,6 @@
-// Mapa da cidade esponja de Goiânia. Monta o mapa (MapLibre), as fichas e os cenários da Marginal.
+// Onde alaga? Monta o mapa (MapLibre), as fichas e os cenários da Marginal.
+// Ao terminar de carregar, publica window.ondeAlaga (mapa, dados e funções) e dispara o evento
+// "onde-alaga:pronto"; um toque fora dos pontos dispara "onde-alaga:ponto" (regiao.js responde).
 // Os textos das fichas vêm de areas.js; os da interface ficam aqui, nos dois idiomas, escolhidos
 // pelo lang da página. Mapa base: OpenFreeMap (dados do OpenStreetMap). Se ele não carregar, o
 // mapa usa as camadas de dados/osm.geojson como base reserva.
@@ -72,16 +74,16 @@
     aviso: "Estimativa para debate, não laudo. O risco aparece por área, nunca por endereço. A crítica é ao sistema de drenagem, não ao bairro.",
     cenarios: "Veja os três cenários da Marginal",
     inicioTitulo: "Toque num ponto do mapa",
-    inicioTexto: "Cada ponto abre uma ficha com o problema, o que dá para fazer e quanto custa para a Prefeitura e para quem mora ali.",
+    inicioTexto: "Cada ponto colorido abre uma ficha com o problema, o que dá para fazer e quanto custa. Toque em qualquer outro lugar, ou busque um endereço, para ver a região.",
     marcoSelo: "Marco proposto",
     marcoTexto: "Ainda não existe placa nem altura da água medida. A proposta é registrar depois de cada enchente.",
-    analiseTitulo: { fundo: "Análise própria: fundo de vale", beira: "Análise própria: beira de vale" },
+    analiseTitulo: { fundo: "Triagem: fundo de vale", beira: "Triagem: beira de vale" },
     analiseTexto: {
       fundo: "Este trecho fica até 2 metros acima do córrego mais próximo. Numa cheia, a água chega aqui primeiro.",
       beira: "Este trecho fica de 2 a 5 metros acima do córrego mais próximo. Numa cheia grande, a água pode chegar aqui.",
     },
     analiseAviso: "É uma triagem nossa, feita com um modelo de terreno aberto de 30 metros. Mostra onde olhar. Não diz que uma rua alaga e não substitui os mapas oficiais.",
-    metodo: "Como fizemos",
+    metodo: "Como funciona",
     reserva: "O mapa base on-line não carregou. Mostrando só córregos, parques e avenidas principais.",
     compartilhar: "Copiar link desta ficha",
     copiado: "Link copiado",
@@ -118,7 +120,7 @@
       <p>${T.inicioTexto}</p>
       <ul class="legenda" aria-label="${T.camadas}">
         ${["critico", "muito-alto", "alto", "medio", "evento"].map((g) => `<li><span class="bola" style="background:${CORES[g]}"></span>${T[g]}</li>`).join("")}
-        <li><span class="bola marco"></span>${T.marcos}</li>
+        <li><span class="bola analise"></span>${EN ? "Valley bottom and edge (our screening)" : "Fundo e beira de vale (triagem)"}</li>
       </ul>
       <p class="fontes">${total} ${EN ? "areas from Civil Defense lists and the press (2025–2026)." : "áreas das listas da Defesa Civil e da imprensa (2025–2026)."}</p>`;
   }
@@ -185,7 +187,7 @@
 
   // ---------- Dados ----------
   const pegar = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const pasta = "/projetos/cidade-esponja/dados/";
+  const pasta = "dados/";
 
   function pontosGeo(posicoes) {
     const areas = D.areas.map((a) => ({
@@ -221,8 +223,9 @@
   // ---------- Mapa ----------
   async function iniciar() {
     fichaInicio();
-    const [{ estilo: st, reserva }, osm, posicoes, analise] = await Promise.all([
+    const [{ estilo: st, reserva }, osm, posicoes, analise, exposicao] = await Promise.all([
       estilo(), pegar(pasta + "osm.geojson"), pegar(pasta + "posicoes.json"), pegar(pasta + "analise.geojson"),
+      pegar(pasta + "exposicao.geojson"),
     ]);
     const geo = pontosGeo(posicoes || {});
     const map = new maplibregl.Map({
@@ -239,7 +242,8 @@
       },
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-    map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false } }), "top-right");
+    const geolocalizar = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false } });
+    map.addControl(geolocalizar, "top-right");
     map.addControl(new maplibregl.FullscreenControl(), "top-right");
     if (reserva) {
       const aviso = document.getElementById("aviso-reserva");
@@ -261,7 +265,7 @@
       if (analise) {
         map.addSource("analise", { type: "geojson", data: analise });
         const antes = map.getLayer("corregos") ? "corregos" : undefined;
-        map.addLayer({ id: "analise", type: "fill", source: "analise", layout: { visibility: "none" }, paint: {
+        map.addLayer({ id: "analise", type: "fill", source: "analise", paint: {
           "fill-color": cor("azul-medio"), "fill-opacity": ["match", ["get", "classe"], "fundo", 0.42, 0.16],
         } }, antes);
       }
@@ -281,6 +285,16 @@
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 6, 15, 12], "circle-color": cor("amarelo"),
         "circle-stroke-color": cor("azul"), "circle-stroke-width": ["case", ["boolean", ["feature-state", "ativa"], false], 5, 3],
       } });
+
+      if (exposicao && exposicao.features.length) {
+        map.addSource("exposicao", { type: "geojson", data: exposicao });
+        map.addLayer({ id: "exposicao", type: "circle", source: "exposicao", layout: { visibility: "none" }, paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 3.5, 15, 8],
+          "circle-color": ["match", ["get", "tipo"], "escola", cor("amarelo-escuro"), cor("verde-fundo")],
+          "circle-stroke-color": cor("branco"), "circle-stroke-width": 1.5,
+        } }, "areas-halo");
+        document.querySelector('[data-camada="exposicao"]')?.removeAttribute("hidden");
+      }
 
       let ativa = null;
       const marcar = (fonte, id) => {
@@ -302,11 +316,18 @@
       };
       window.abrirAreaCidadeEsponja = abrir;
 
-      map.on("click", "analise", (e) => {
+      // Toque fora dos pontos: a ficha da região (regiao.js). Num lugar da camada de exposição, a ficha dele.
+      map.on("click", (e) => {
         if (map.queryRenderedFeatures(e.point, { layers: ["areas", "marcos"].filter((l) => map.getLayer(l)) }).length) return;
         marcar(null);
-        fichaAnalise(e.features[0].properties.classe);
-        if (matchMedia("(max-width: 899px)").matches) ficha.scrollIntoView({ behavior: "smooth", block: "start" });
+        const lugar = map.getLayer("exposicao") && map.getLayoutProperty("exposicao", "visibility") !== "none"
+          ? map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ["exposicao"] })[0] : null;
+        window.dispatchEvent(new CustomEvent("onde-alaga:ponto", { detail: { lng: e.lngLat.lng, lat: e.lngLat.lat, lugar: lugar && lugar.properties } }));
+      });
+      map.on("mouseenter", "exposicao", () => { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", "exposicao", () => { map.getCanvas().style.cursor = ""; });
+      geolocalizar.on("geolocate", (p) => {
+        window.dispatchEvent(new CustomEvent("onde-alaga:ponto", { detail: { lng: p.coords.longitude, lat: p.coords.latitude, local: true } }));
       });
       for (const camada of ["areas", "marcos"]) {
         map.on("click", camada, (e) => abrir(e.features[0].properties.id));
@@ -321,8 +342,9 @@
         agua: [["corregos"], ["parques"], ["marginal"]],
         marcos: [["marcos"]],
         analise: [["analise"]],
+        exposicao: [["exposicao"]],
       };
-      const estado = { pontos: true, risco: true, agua: true, marcos: true, analise: false };
+      const estado = { pontos: true, risco: true, agua: true, marcos: true, analise: true, exposicao: false };
       const aplicar = () => {
         for (const camada of ["areas", "areas-halo"]) {
           const mostrar = [];
@@ -354,8 +376,10 @@
       const caixa = todos.reduce((b, [x, y]) => [[Math.min(b[0][0], x), Math.min(b[0][1], y)], [Math.max(b[1][0], x), Math.max(b[1][1], y)]], [[180, 90], [-180, -90]]);
       map.fitBounds(caixa, { padding: { top: 30, bottom: 30, left: 30, right: 60 }, duration: 0 });
       const inicial = decodeURIComponent(location.hash.slice(1));
-      if (inicial) abrir(inicial, true);
+      if (inicial && [...D.areas, ...D.marcos].some((x) => x.id === inicial)) abrir(inicial, true);
+      window.ondeAlaga = { map, abrir, marcar, D, T, CORES, osm, analise, exposicao, posicao: (id) => geo.areas.features.find((f) => f.id === id)?.geometry.coordinates, ficha, fichaInicio };
       document.documentElement.classList.add("mapa-pronto");
+      window.dispatchEvent(new Event("onde-alaga:pronto"));
     });
   }
 

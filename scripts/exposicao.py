@@ -30,7 +30,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "site", "dados")
 AGENTE = "onde-alaga/1.0 (dados abertos; https://github.com/gabriel-rodrigues-42/onde-alaga)"
 OVERPASS = "https://overpass-api.de/api/interpreter"
-CAIXA = (-49.55, -16.85, -49.05, -16.45)  # oeste, sul, leste, norte
+CAIXA = tuple(float(v) for v in os.environ.get("CAIXA", "-49.55,-16.85,-49.05,-16.45").split(","))  # oeste, sul, leste, norte
 
 ESCOLA = {"school", "kindergarten"}
 SAUDE_AMENITY = {"hospital", "clinic", "doctors"}
