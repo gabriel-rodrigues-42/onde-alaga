@@ -1,0 +1,32 @@
+{
+ "data": "2026-11-29",
+ "fonte": "IBGE, Censo 2022, malha com atributos (GO_setores_CD2022.gpkg)",
+ "municipio": "5208707",
+ "raio": 500,
+ "moradores_municipio": 1437366,
+ "perto_de_algum_ponto": 81200,
+ "pontos": 21,
+ "por_ponto": {
+  "marginal-jamel": 6620,
+  "marginal-anhanguera": 5620,
+  "vila-redencao": 4450,
+  "av-90-areiao": 3600,
+  "setor-sul": 1750,
+  "pedro-ludovico": 5830,
+  "parque-amazonia": 4660,
+  "joao-braz": 1370,
+  "goiania-viva": 5660,
+  "finsocial": 5720,
+  "novo-mundo": 5050,
+  "praca-biblia": 4040,
+  "vila-roriz": 2790,
+  "gentil-meirelles": 1750,
+  "caicara": 1240,
+  "vila-fernandes": 3200,
+  "recanto-bosque": 4080,
+  "campinas": 3180,
+  "norte-ferroviario": 2270,
+  "setor-aeroporto": 3950,
+  "jardim-america": 4650
+ }
+}
