@@ -371,3 +371,12 @@ main { padding-top: var(--espaco-5); }
 .video-curto-janela .fechar:focus-visible,
 .video-curto-janela .fora:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
 .video-curto-janela .fora { color: var(--creme); font-size: var(--tamanho-2); }
+
+/* Faixa "Voltar para gabriel-rodrigues.com": só aparece para quem veio de lá (script no index.html). Discreta e sem chamada. */
+.voltar-site {
+  display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px var(--espaco-4);
+  background: var(--azul-claro); color: var(--azul); font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-decoration: none;
+}
+.voltar-site[hidden] { display: none; }
+.voltar-site svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.voltar-site:hover span { text-decoration: underline; }
