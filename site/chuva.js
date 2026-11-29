@@ -107,8 +107,8 @@
 
     let titulo, texto;
     if (forte.mm >= LIMITE) {
-      titulo = `Atenção: até ${mm(forte.mm)} mm numa hora, ${dia(forte.t, hoje)} às ${hora(forte.t)}`;
-      texto = "A previsão passa dos 25 mm numa hora. Com 25 a 35 mm, a Marginal Botafogo costuma fechar. Evite os pontos que alagam e siga os alertas da Defesa Civil.";
+      titulo = `Previsão de até ${mm(forte.mm)} mm numa hora, ${dia(forte.t, hoje)} às ${hora(forte.t)}`;
+      texto = "A previsão passa dos 25 mm numa hora. Com 25 a 35 mm, a Marginal Botafogo costuma fechar. Veja antes os avisos oficiais do INMET e da Defesa Civil, e evite os pontos que alagam.";
     } else if (forte.mm >= 1) {
       titulo = `Até ${mm(forte.mm)} mm numa hora, ${dia(forte.t, hoje)} às ${hora(forte.t)}`;
       texto = "Abaixo dos 25 mm por hora com que a Marginal Botafogo costuma fechar. Temporal de verão muda rápido: a previsão pode subir.";
@@ -117,6 +117,7 @@
       texto = "A previsão não passa de 1 mm em nenhuma hora. Temporal de verão muda rápido: confira de novo mais tarde.";
     }
     caixa.innerHTML = `
+      <p class="oficial">Aviso oficial vem primeiro: <a href="https://alertas2.inmet.gov.br/">avisos do INMET</a> e <a href="https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/alertas-de-desastres-2">alertas da Defesa Civil</a>. Este gráfico é só uma previsão de modelo.</p>
       <p class="chuva-titulo${forte.mm >= LIMITE ? " forte" : ""}">${esc(titulo)}</p>
       <p>${esc(texto)}</p>
       ${grafico(horas)}

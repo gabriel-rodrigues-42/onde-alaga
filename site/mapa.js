@@ -344,7 +344,7 @@
         analise: [["analise"]],
         exposicao: [["exposicao"]],
       };
-      const estado = { pontos: true, risco: true, agua: true, marcos: true, analise: true, exposicao: false };
+      const estado = { pontos: true, risco: true, agua: true, marcos: true, analise: false, exposicao: false };
       const aplicar = () => {
         for (const camada of ["areas", "areas-halo"]) {
           const mostrar = [];
@@ -365,6 +365,8 @@
           aplicar();
         });
       });
+
+      aplicar();
 
       // Lista acessível de áreas
       document.querySelectorAll("[data-area]").forEach((b) => b.addEventListener("click", () => {

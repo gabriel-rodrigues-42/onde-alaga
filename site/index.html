@@ -4,14 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onde alaga? Mapa de alagamento em Goiânia e região</title>
-<meta name="description" content="Busque um endereço e veja se a região fica em fundo de vale, quais pontos perto já alagaram, a chuva prevista e o que dá para fazer em cada ponto.">
+<meta name="description" content="Busque o CEP e veja os pontos que já alagaram perto, quantas pessoas moram em volta, a chuva prevista e como receber o alerta da Defesa Civil.">
 <meta name="theme-color" content="#fbf8ef">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Onde alaga? Mapa de alagamento em Goiânia e região">
-<meta property="og:description" content="Busque um endereço e veja o risco da região, a chuva prevista e o que dá para fazer em cada ponto que alaga.">
-<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Busque o CEP e veja os pontos que já alagaram perto, a chuva prevista e como receber o alerta da Defesa Civil.">
+<meta property="og:url" content="https://gabriel-rodrigues-42.github.io/onde-alaga/">
+<meta property="og:image" content="https://gabriel-rodrigues-42.github.io/onde-alaga/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Onde alaga? 81 mil pessoas moram a até 500 metros de um ponto que já alagou em Goiânia (IBGE, Censo 2022).">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gabriel-rodrigues-42.github.io/onde-alaga/og.png">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="componentes.css">
 <link rel="stylesheet" href="vendor/maplibre-gl-5.24.0/maplibre-gl.css">
@@ -42,7 +48,7 @@
   <div class="topo">
     <span class="selo">Goiânia e região · dados abertos</span>
     <h1>Onde <span class="destaque">alaga</span> em Goiânia e o que dá para fazer</h1>
-    <p class="lead">Os alagamentos se repetem quase sempre nos mesmos lugares. Os dados existem, mas estão espalhados em PDFs e notícias. Este mapa junta o que é público, cruza com o terreno e mostra o que dá para fazer em cada ponto.</p>
+    <p class="lead">Busque o seu CEP e veja os pontos que já alagaram perto, a chuva prevista e como receber os alertas da Defesa Civil.</p>
   </div>
 
   <section id="minha-regiao" class="busca cartao" aria-labelledby="t-busca">
@@ -50,29 +56,30 @@
     <form id="form-busca" class="form-busca" role="search"
       toolname="buscar_regiao_alagamento"
       tooldescription="Busca um endereço, rua ou bairro de Goiânia e região e mostra no mapa se a área fica em fundo de vale, os pontos de alagamento conhecidos por perto e a chuva prevista.">
-      <label for="campo-busca">Endereço, rua ou bairro</label>
+      <label for="campo-busca">CEP, rua ou bairro</label>
       <div class="linha-busca">
-        <input id="campo-busca" name="q" type="search" autocomplete="street-address" placeholder="Ex.: Av. 90, Setor Sul" required minlength="3"
-          toolparamdescription="Endereço, rua ou bairro em Goiânia ou numa cidade vizinha. Exemplo: Av. 90, Setor Sul">
+        <input id="campo-busca" name="q" type="search" autocomplete="postal-code" placeholder="Ex.: 74083-010 ou Av. 90, Setor Sul" required minlength="3" inputmode="text"
+          toolparamdescription="CEP, endereço, rua ou bairro em Goiânia ou numa cidade vizinha. Exemplo: 74083-010 ou Av. 90, Setor Sul">
         <button type="submit" class="botao">Buscar</button>
       </div>
       <button type="button" id="usar-local" class="botao secundario">Usar minha localização</button>
     </form>
     <div id="resultados-busca" class="resultados-busca" aria-live="polite"></div>
-    <p class="fontes">O endereço vai direto do seu navegador para o OpenStreetMap, só para achar o ponto no mapa. Nada fica guardado aqui. O resultado vale para a região, não para um imóvel.</p>
+    <p class="fontes">O CEP vai direto do seu navegador para o ViaCEP e o OpenStreetMap, só para achar o ponto no mapa. Nada fica guardado aqui. O resultado vale para a região, não para um imóvel.</p>
   </section>
 
   <section class="bloco-mapa" aria-label="Mapa dos alagamentos de Goiânia e região">
     <div class="chips" role="group" aria-label="Camadas do mapa">
       <button type="button" class="chip" data-camada="pontos" aria-pressed="true"><span class="bola" style="background: var(--livre-coral)"></span>Pontos de alagamento</button>
       <button type="button" class="chip" data-camada="risco" aria-pressed="true"><span class="bola" style="background: var(--livre-roxo)"></span>Áreas de risco</button>
-      <button type="button" class="chip" data-camada="analise" aria-pressed="true"><span class="bola analise"></span>Fundo e beira de vale</button>
-      <button type="button" class="chip" data-camada="exposicao" aria-pressed="false" hidden><span class="bola escola"></span>Escolas e saúde em área baixa</button>
+      <button type="button" class="chip" data-camada="analise" aria-pressed="false"><span class="bola analise"></span>Terreno baixo (teste)</button>
+      <button type="button" class="chip" data-camada="exposicao" aria-pressed="false" hidden><span class="bola escola"></span>Escolas e saúde perto dos pontos</button>
       <button type="button" class="chip" data-camada="agua" aria-pressed="true"><span class="bola" style="background: var(--azul-medio)"></span>Córregos e parques</button>
     </div>
+    <p class="dica-mapa">Use dois dedos para mover o mapa. Toque num ponto para abrir a ficha.</p>
     <div class="mapa-e-ficha">
       <div id="mapa" role="region" aria-label="Mapa interativo. Toque num ponto colorido para abrir a ficha, ou em qualquer lugar para ver a região. A lista abaixo do mapa abre as mesmas fichas."></div>
-      <aside id="ficha" class="ficha" aria-live="polite"></aside>
+      <aside id="ficha" class="ficha" aria-labelledby="ficha-rotulo"><span id="ficha-rotulo" class="so-leitor">Ficha</span></aside>
     </div>
     <p id="aviso-reserva" class="aviso-reserva" hidden></p>
     <details class="lista">
@@ -95,7 +102,7 @@
     <div class="cartao"><strong>R$&nbsp;400 mi</strong>é o pacote estimado para a Marginal Botafogo, com bacias e canal novo. <span class="fontes"><a href="https://www.jornalopcao.com.br/ultimas-noticias/marginal-botafogo-pode-custar-400-milhoes-diz-mabel-858641/">Jornal Opção, 2026</a></span></div>
   </div>
   <div id="exposicao" class="exposicao" hidden></div>
-  <p>A lista dos 134 pontos só chegou ao público por jornal. Os mapas do Serviço Geológico não têm os polígonos publicados. O LiDAR, um levantamento feito com laser a partir de drones, mede o terreno com erro de centímetros. A cidade já pagou por ele. Com esses dados abertos, qualquer pessoa conferiria onde a água vai parar.</p>
+  <p>Os alagamentos se repetem quase sempre nos mesmos lugares, mas os dados estão espalhados em PDFs e notícias. A lista dos 134 pontos só chegou ao público por jornal. Os mapas do Serviço Geológico não têm os polígonos publicados. O LiDAR, um levantamento feito com laser a partir de drones, mede o terreno com erro de centímetros. A cidade já pagou por ele. Com esses dados abertos, qualquer pessoa conferiria onde a água vai parar.</p>
 
   <section id="cenarios" class="cenarios" aria-labelledby="t-cenarios">
     <h2 id="t-cenarios">A Marginal Botafogo em três cenários</h2>
@@ -131,15 +138,21 @@
 
   <section id="como-funciona" aria-labelledby="t-metodo">
     <h2 id="t-metodo">Como funciona</h2>
-    <p>Tudo roda com dados abertos e código aberto. Um robô no GitHub refaz os dados toda semana, e a página é só HTML, CSS e JavaScript, sem servidor.</p>
+    <p>Tudo roda com dados abertos e código aberto. Um robô no GitHub refaz os dados quando o método muda, e a página é só HTML, CSS e JavaScript, sem servidor.</p>
     <ol class="fluxo">
       <li><span class="n">1</span><div><strong>Pontos que alagam</strong>Os 10 piores pontos e as 33 áreas de risco da Defesa Civil, mais os temporais noticiados com data. Cada ponto tem uma ficha com o que aconteceu, o que dá para fazer, quanto custa e quem já fez.</div></li>
       <li><span class="n">2</span><div><strong>Terreno</strong>O Copernicus GLO-30, um modelo de altura do terreno com pontos a cada 30 metros, aberto e gratuito (<a href="https://registry.opendata.aws/copernicus-dem/">Agência Espacial Europeia</a>). Ele mede a superfície, então prédios e árvores somam altura.</div></li>
       <li><span class="n">3</span><div><strong>Altura acima do córrego</strong>Para cada ponto, o script calcula quantos metros ele fica acima do córrego mais próximo do OpenStreetMap. Os técnicos chamam isso de HAND. Até 2 metros é fundo de vale: a água chega primeiro. De 2 a 5 metros é beira de vale.</div></li>
-      <li><span class="n">4</span><div><strong>Quem fica em área baixa</strong>As escolas e unidades de saúde do OpenStreetMap são cruzadas com as manchas. O OpenStreetMap não tem todas, então o número é um piso.</div></li>
+      <li><span class="n">4</span><div><strong>Quem mora e quem atende perto</strong>A população dos setores do Censo 2022 (IBGE) e as unidades de saúde do cadastro oficial CNES (Ministério da Saúde) são medidas num raio de 500 metros de cada ponto que já alagou. As escolas vêm do OpenStreetMap, porque o catálogo do INEP não abre para robôs.</div></li>
       <li><span class="n">5</span><div><strong>Chuva prevista</strong>A previsão hora a hora vem do Open-Meteo, direto no navegador, e pode virar a chuva do simulador da Marginal.</div></li>
     </ol>
-    <p>O que a triagem não vê: galerias e bueiros, ruas que alagam longe de córrego e o efeito das bacias. Ela aponta onde olhar. Não diz que uma rua alaga e não substitui os mapas oficiais.</p>
+    <div class="cartao teste-acerto">
+      <h3>Testamos a triagem, e ela não acerta</h3>
+      <p>Cruzamos as manchas com os 21 pontos que já alagaram. Só 1 caiu dentro. Com uma folga de 150 metros, o fundo de vale pegou 6 dos 21, mas as manchas com folga cobriam 39% da área: pontos jogados ao acaso dariam o mesmo resultado, ou melhor.</p>
+      <p>Tentamos de novo com o FABDEM, um modelo que tira prédios e árvores (Universidade de Bristol, 2023), e com depressões e caminho da água. Nenhuma versão passou do acaso.</p>
+      <p>O motivo é concreto: quase todo alagamento de Goiânia é enxurrada de rua, com bueiro e galeria que o satélite de 30 metros não vê. Por isso a camada vem desligada e a ficha começa pelos pontos conhecidos. Com o LiDAR de 2024 aberto, esse teste pode ser refeito em uma tarde.</p>
+      <p class="fontes">Código do teste em <a href="https://github.com/gabriel-rodrigues-42/onde-alaga/tree/main/validacao">validacao/</a>. As posições dos pontos são aproximadas, o que também pesa contra.</p>
+    </div>
     <p>Os scripts de dados já rodam para outra cidade: basta passar o nome do município e a caixa de coordenadas. A página ainda está montada para Goiânia. O passo a passo está no <a href="https://github.com/gabriel-rodrigues-42/onde-alaga#levar-para-outra-cidade">README do projeto</a>.</p>
   </section>
 
@@ -152,6 +165,10 @@
 
   <h2>Fontes</h2>
   <ul class="fontes">
+    <li><a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html">Moradores por setor censitário (IBGE, Censo Demográfico 2022)</a></li>
+    <li><a href="https://apidadosabertos.saude.gov.br/">Cadastro Nacional de Estabelecimentos de Saúde, CNES (Ministério da Saúde, dados abertos)</a></li>
+    <li><a href="https://alertas2.inmet.gov.br/">Avisos meteorológicos (INMET)</a> e <a href="https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/alertas-de-desastres-2">alerta por SMS 40199 (Defesa Civil Nacional)</a></li>
+    <li><a href="https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn">FABDEM, modelo de terreno sem prédios e árvores (Universidade de Bristol, 2023), usado só no teste da triagem</a></li>
     <li><a href="https://www.jornalopcao.com.br/cidades/veja-quais-os-principais-pontos-criticos-de-alagamentos-em-goiania-762480/">Os 10 pontos mais críticos, citando a Defesa Civil (Jornal Opção, 2025)</a></li>
     <li><a href="https://curtamais.com.br/goiania/defesa-civil-goiania/">As 33 áreas de risco da Defesa Civil (Curta Mais, 2025)</a></li>
     <li><a href="https://www.sgb.gov.br/w/mais-de-6-mil-pessoas-vivem-em-areas-de-risco-geologico-e-hidrologico-em-goiania">Plano Municipal de Redução de Riscos (Serviço Geológico do Brasil, 2026)</a></li>
