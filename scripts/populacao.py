@@ -144,7 +144,7 @@ def main():
     por_ponto = {c["id"]: int(round(perto_de(p.buffer(RAIO)), -1)) for c, p in zip(conhecidos, pts)}
     juntos = int(round(perto_de(unary_union([p.buffer(RAIO) for p in pts])), -2))
     resumo = {"data": date.today().isoformat(), "fonte": fonte, "municipio": MUNICIPIO, "raio": RAIO,
-              "moradores_municipio": total, "perto_de_algum_ponto": juntos, "pontos": len(conhecidos), "por_ponto": por_ponto}
+              "moradores_municipio": total, "setores": int(len(gdf)), "perto_de_algum_ponto": juntos, "pontos": len(conhecidos), "por_ponto": por_ponto}
     with open(os.path.join(DADOS, "populacao.json"), "w", encoding="utf-8") as f:
         json.dump(resumo, f, ensure_ascii=False, indent=1)
     print(json.dumps(resumo, ensure_ascii=False, indent=1))

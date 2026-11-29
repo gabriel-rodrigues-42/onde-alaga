@@ -16,6 +16,7 @@ html { scroll-padding-top: 72px; }
 .cabecalho nav { display: flex; gap: var(--espaco-1); }
 .cabecalho nav a { font-size: var(--tamanho-2); padding: var(--espaco-2); border-radius: var(--forma-pilula); min-height: 44px; display: inline-flex; align-items: center; }
 .cabecalho nav a:hover { background: var(--azul-claro); }
+@media (max-width: 719px) { .cabecalho nav a[href="#brasil"] { display: none; } }
 @media (max-width: 520px) { .cabecalho nav a[href="#como-funciona"] { display: none; } }
 @media (max-width: 360px) { .cabecalho nav a[href="#chuva-hoje"] { display: none; } }
 
@@ -128,3 +129,13 @@ main { padding-top: var(--espaco-5); }
 .teste-acerto { margin: var(--espaco-4) 0; }
 .teste-acerto h3 { margin-top: 0; }
 .teste-acerto .fontes { font-size: var(--tamanho-1); margin-bottom: 0; }
+/* E se fosse na sua cidade? */
+.brasil { margin-top: var(--espaco-6); }
+.nacional { padding-left: var(--espaco-4); display: grid; gap: var(--espaco-2); }
+.lista-cidades { list-style: none; padding: 0; margin: 0 0 var(--espaco-3); display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.lista-cidades .cartao h4 { margin: 0 0 var(--espaco-2); font-size: var(--tamanho-3); color: var(--azul); }
+.lista-cidades dl { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-1) var(--espaco-3); margin: 0 0 var(--espaco-2); }
+.lista-cidades dt { font-weight: var(--peso-forte); font-variant-numeric: tabular-nums; text-align: right; }
+.lista-cidades dd { margin: 0; }
+.lista-cidades .falta { background: var(--amarelo-claro); border-radius: var(--forma-opcao); padding: var(--espaco-2) var(--espaco-3); margin: 0; }
+.outras-cidades .fontes { font-size: var(--tamanho-1); }
