@@ -391,3 +391,11 @@ main { padding-top: var(--espaco-5); }
 .voltar-site[hidden] { display: none; }
 .voltar-site svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .voltar-site:hover span { text-decoration: underline; }
+/* O mesmo link no rodapé, para quem já rolou a página: a faixa do topo some ao rolar. */
+.voltar-site-rodape {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: var(--espaco-2) var(--espaco-4);
+  background: var(--azul-claro); border-radius: var(--forma-pilula); font-weight: var(--peso-forte); text-decoration: none;
+}
+.voltar-site-rodape[hidden] { display: none; }
+.voltar-site-rodape svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.voltar-site-rodape:hover span { text-decoration: underline; }

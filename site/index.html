@@ -52,11 +52,16 @@
   } catch (e) {}
   if (!lingua) return;
   const en = lingua === "en";
-  for (const a of document.querySelectorAll("[data-voltar-site]")) {
-    a.href = "https://gabriel-rodrigues.com/" + (en ? "en/" : "") + "projetos/cidade-esponja/";
-    if (en) { a.lang = "en"; a.querySelector("span").textContent = "Back to gabriel-rodrigues.com"; }
-    a.hidden = false;
-  }
+  // Mostra a faixa do topo agora e o link do rodapé quando ele existir.
+  const mostrar = () => {
+    for (const a of document.querySelectorAll("[data-voltar-site]")) {
+      a.href = "https://gabriel-rodrigues.com/" + (en ? "en/" : "") + "projetos/cidade-esponja/";
+      if (en) { a.lang = "en"; a.querySelector("span").textContent = "Back to gabriel-rodrigues.com"; }
+      a.hidden = false;
+    }
+  };
+  mostrar();
+  document.addEventListener("DOMContentLoaded", mostrar);
 })();
 </script>
 <header class="cabecalho">
@@ -277,6 +282,7 @@
   </ul>
 </main>
 <footer class="rodape">
+  <p><a class="voltar-site-rodape" data-voltar-site href="https://gabriel-rodrigues.com/projetos/cidade-esponja/" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg><span>Voltar para gabriel-rodrigues.com</span></a></p>
   <p>Projeto de código aberto (licença MIT) feito por Gabriel Rodrigues, desenvolvedor, para o Hack Brasil 2026. <a href="https://github.com/gabriel-rodrigues-42/onde-alaga">Código no GitHub</a>.</p>
   <p>Fale comigo: <a href="https://galera.club/gabriel">galera.club/gabriel</a>.</p>
   <p>Estimativa para debate, não laudo técnico. Em emergência, ligue 193 (Bombeiros).</p>

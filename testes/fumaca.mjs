@@ -38,7 +38,7 @@ for (const [nome, opts] of [["celular", devices["iPhone 13"]], ["computador", { 
   const [largura, tela] = await pg.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   if (!sms.includes("40199") || !sms.includes("74083010")) falhas.push(`${nome}: SMS errado (${sms})`);
   if (largura > tela) falhas.push(`${nome}: rola de lado (${largura} > ${tela})`);
-  if (await pg.locator("[data-voltar-site]").isVisible()) falhas.push(`${nome}: faixa de voltar apareceu sem vir do site`);
+  if (await pg.locator("[data-voltar-site]:visible").count()) falhas.push(`${nome}: faixa de voltar apareceu sem vir do site`);
   if (erros.length) falhas.push(`${nome}: erros de JavaScript: ${erros.join(" | ")}`);
   console.log(`${nome}: ok=${!falhas.some((f) => f.startsWith(nome))} sms=${sms} largura=${largura}/${tela}`);
   await ctx.close();
@@ -49,15 +49,17 @@ for (const [nome, opts] of [["celular", devices["iPhone 13"]], ["computador", { 
   const pg = await ctx.newPage();
   await pg.route(/openfreemap|tile\.openstreetmap|fonts\.g|open-meteo/, (r) => r.abort());
   await pg.goto("http://localhost:8123/?de=gr-en");
-  const faixa = pg.locator("[data-voltar-site]");
+  const faixa = pg.locator(".voltar-site");
+  const rodape = pg.locator(".voltar-site-rodape");
   if (!(await faixa.isVisible())) falhas.push("voltar: não apareceu com ?de=gr-en");
   if ((await faixa.getAttribute("href")) !== "https://gabriel-rodrigues.com/en/projetos/cidade-esponja/") falhas.push("voltar: link errado em inglês");
   if (pg.url().includes("de=")) falhas.push("voltar: ?de= ficou na URL");
+  if (!(await rodape.isVisible()) || (await rodape.getAttribute("href")) !== "https://gabriel-rodrigues.com/en/projetos/cidade-esponja/") falhas.push("voltar: rodapé sem o link em inglês");
   await pg.reload();
   if (!(await faixa.isVisible())) falhas.push("voltar: sumiu ao recarregar a aba");
   const pg2 = await ctx.newPage();
   await pg2.goto("http://localhost:8123/", { referer: "https://gabriel-rodrigues.com/" });
-  if (!(await pg2.locator("[data-voltar-site]").isVisible())) falhas.push("voltar: não apareceu vindo do domínio");
+  if (!(await pg2.locator(".voltar-site").isVisible()) || !(await pg2.locator(".voltar-site-rodape").isVisible())) falhas.push("voltar: não apareceu vindo do domínio");
   console.log(`voltar: ok=${!falhas.some((f) => f.startsWith("voltar"))}`);
   await ctx.close();
 }
