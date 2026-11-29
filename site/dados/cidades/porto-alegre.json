@@ -1,0 +1,24 @@
+{
+ "data": "2026-11-29",
+ "cidade": "Porto Alegre",
+ "uf": "RS",
+ "ibge": "4314902",
+ "moradores": 1333912,
+ "setores": 2748,
+ "saude": 237,
+ "saude_por_tipo": {
+  "Unidade básica de saúde": 158,
+  "Policlínica": 32,
+  "Hospital geral": 23,
+  "Hospital especializado": 11,
+  "Unidade mista": 1,
+  "Pronto-socorro geral": 1,
+  "Pronto-socorro especializado": 3,
+  "UPA ou pronto atendimento": 8
+ },
+ "fontes": {
+  "moradores": "IBGE, Censo 2022, malha com atributos (RS_setores_CD2022.gpkg)",
+  "saude": "CNES, Ministério da Saúde (API de dados abertos)"
+ },
+ "falta": "lista de pontos que alagam, com coordenadas, da Defesa Civil municipal"
+}

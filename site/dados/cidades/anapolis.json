@@ -1,0 +1,23 @@
+{
+ "data": "2026-11-29",
+ "cidade": "Anápolis",
+ "uf": "GO",
+ "ibge": "5201108",
+ "moradores": 398869,
+ "setores": 593,
+ "saude": 237,
+ "saude_por_tipo": {
+  "Posto de saúde": 3,
+  "Unidade básica de saúde": 52,
+  "Policlínica": 160,
+  "Hospital geral": 13,
+  "Hospital especializado": 4,
+  "Pronto-socorro especializado": 1,
+  "UPA ou pronto atendimento": 4
+ },
+ "fontes": {
+  "moradores": "IBGE, Censo 2022, malha com atributos (GO_setores_CD2022.gpkg)",
+  "saude": "CNES, Ministério da Saúde (API de dados abertos)"
+ },
+ "falta": "lista de pontos que alagam, com coordenadas, da Defesa Civil municipal"
+}
