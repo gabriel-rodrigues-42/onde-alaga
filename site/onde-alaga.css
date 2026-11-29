@@ -119,6 +119,10 @@ main { padding-top: var(--espaco-5); }
 .exposicao { margin: 0 auto var(--espaco-4); }
 .exposicao .numeros { margin-top: 0; }
 .exposicao .fontes { font-size: var(--tamanho-1); }
+/* Nota de fonte logo depois de cartões: espaço para a sombra do cartão não encostar no texto. */
+.exposicao > .fontes, .outras-cidades > .fontes { margin-top: calc(var(--espaco-4) + 10px); }
+.lista-cidades { margin-bottom: 0; }
+.fontes .link-ficha { min-height: 0; padding: 4px 0; font-size: inherit; }
 
 /* Fluxo do "Como funciona": texto do passo logo abaixo do título */
 .fluxo li > div { padding-top: var(--espaco-1); }
