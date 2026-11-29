@@ -67,7 +67,17 @@ h1 .destaque::before {
   100% { height: 36%; border-radius: 42% 46% 4px 4px / 6px 6px 4px 4px; }
 }
 .cabecalho nav { display: flex; gap: var(--espaco-1); }
-.cabecalho nav a { font-size: var(--tamanho-2); padding: var(--espaco-2); border-radius: var(--forma-pilula); min-height: 44px; display: inline-flex; align-items: center; }
+.cabecalho nav a { font-size: var(--tamanho-2); padding: var(--espaco-2); border-radius: var(--forma-pilula); min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+/* Celular: logo e os dois links numa linha só, sem quebrar "Minha região". */
+@media (max-width: 420px) {
+  .cabecalho { padding-left: var(--espaco-3); padding-right: var(--espaco-3); gap: var(--espaco-2); }
+  .cabecalho nav { gap: 0; }
+  .cabecalho nav a { font-size: var(--tamanho-1); padding: var(--espaco-2) 6px; }
+}
+@media (max-width: 360px) {
+  .marca { font-size: var(--tamanho-2); }
+  .logo { width: 32px; height: 32px; }
+}
 .cabecalho nav a:hover { background: var(--azul-claro); }
 @media (max-width: 719px) { .cabecalho nav a[href="#brasil"] { display: none; } }
 @media (max-width: 520px) { .cabecalho nav a[href="#como-funciona"] { display: none; } }
@@ -300,6 +310,7 @@ main { padding-top: var(--espaco-5); }
   margin: 0 0 var(--espaco-3);
 }
 .botao-tour { min-height: 44px; white-space: nowrap; }
+@media (max-width: 359px) { .botao-tour { white-space: normal; text-align: center; max-width: 100%; } }
 .barra-tour-dica { font-size: var(--tamanho-1); color: var(--texto-suave); max-width: 58ch; line-height: 1.4; }
 .tour-painel {
   margin: 0 0 var(--espaco-3); padding: var(--espaco-3) var(--espaco-4);
