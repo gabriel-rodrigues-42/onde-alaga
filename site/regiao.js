@@ -59,6 +59,19 @@
     });
     corregos = (OA.osm?.features || []).filter((f) => f.properties.camada === "corrego" && f.properties.nome)
       .map((f) => ({ nome: f.properties.nome, pts: f.geometry.coordinates, caixa: caixaDe([f.geometry.coordinates]) }));
+    montarAtalhos();
+  }
+
+  // Atalhos para quem não conhece Goiânia: os pontos mais críticos, com nome curto, abrem a ficha do ponto.
+  const ATALHOS = { "marginal-jamel": "Marginal Botafogo", "vila-redencao": "Vila Redenção", "av-90-areiao": "Avenida 90", "setor-sul": "Setor Sul", "jardim-america": "Jardim América", "marginal-anhanguera": "Marginal na Anhanguera" };
+  function montarAtalhos() {
+    const caixa = document.getElementById("atalhos");
+    if (!caixa) return;
+    const areas = Object.keys(ATALHOS).map((id) => OA.D.areas.find((a) => a.id === id)).filter(Boolean);
+    if (!areas.length) return;
+    caixa.querySelector("ul").innerHTML = areas.map((a) => `<li><button type="button" class="chip" data-atalho="${esc(a.id)}"><span class="bola" style="background:${OA.CORES[a.grau]}"></span>${esc(ATALHOS[a.id])}</button></li>`).join("");
+    caixa.hidden = false;
+    caixa.querySelectorAll("[data-atalho]").forEach((b) => b.addEventListener("click", () => OA.abrir(b.dataset.atalho)));
   }
 
   function classeEm(p) {

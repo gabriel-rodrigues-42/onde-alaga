@@ -125,17 +125,32 @@
       <p class="fontes">${total} ${EN ? "areas from Civil Defense lists and the press (2025–2026)." : "áreas das listas da Defesa Civil e da imprensa (2025–2026)."}</p>`;
   }
 
+  // Ícones pequenos das partes da ficha (traço, na cor do texto).
+  const ICONE = {
+    governo: '<path d="M4 20h16M5 10h14M12 4l8 4H4zM7 10v8M12 10v8M17 10v8"/>',
+    morador: '<path d="M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5"/>',
+    caso: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',
+  };
+  const icone = (nome) => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONE[nome]}</svg>`;
+  // Números com unidade em negrito, para a pessoa achar o valor batendo o olho.
+  const NUMERO = /((?:R\$|US\$|€)\s?[\d.,]+(?:\s(?:a|e)\s[\d.,]+)?(?:\s(?:milhões|milhão|mil|bilhões|bilhão|million|billion|thousand))?|\d[\d.,]*\s?(?:%|mm|km|m³|metros|metres|anos|years|dias|days|vezes|times))/g;
+  const realcar = (t) => esc(t).replace(NUMERO, "<strong>$1</strong>");
+  const quebrarEvento = (t) => {
+    const m = /^([\d/]{4,10}):\s*(.*)$/.exec(t);
+    return m ? `<span class="evento-data">${esc(m[1])}</span><span>${realcar(m[2])}</span>` : `<span>${realcar(t)}</span>`;
+  };
+
   function fichaArea(a) {
     const opcoes = a.opcoes.map((id, i) => {
       const o = D.opcoes[id];
       return `<details class="ficha-opcao"${i === 0 ? " open" : ""}>
         <summary>${esc(L(o.nome))}</summary>
-        <p>${esc(L(o.oque))}</p>
-        <dl>
-          <dt>${T.governo}</dt><dd>${esc(L(o.governo))}</dd>
-          <dt>${T.morador}</dt><dd>${esc(L(o.morador))}</dd>
-          <dt>${T.caso}</dt><dd>${esc(L(o.caso))}</dd>
-        </dl>
+        <p class="opcao-oque">${realcar(L(o.oque))}</p>
+        <ul class="opcao-partes">
+          <li>${icone("governo")}<span><strong class="rotulo">${T.governo}</strong>${realcar(L(o.governo))}</span></li>
+          <li>${icone("morador")}<span><strong class="rotulo">${T.morador}</strong>${realcar(L(o.morador))}</span></li>
+          <li>${icone("caso")}<span><strong class="rotulo">${T.caso}</strong>${realcar(L(o.caso))}</span></li>
+        </ul>
         <p class="fontes">${T.fontes}: ${o.fontes.map(fonteLink).join(" · ")}</p>
       </details>`;
     }).join("");
@@ -143,9 +158,9 @@
       <p class="selos"><span class="selo-grau" style="--c:${CORES[a.grau]}">${T[a.grau]}</span>${a.tipo.map((t) => `<span class="selo-tipo">${T[t]}</span>`).join("")}</p>
       <h2 class="ficha-titulo" tabindex="-1">${esc(L(a.nome))}</h2>
       <p class="bairro">${esc(L(a.bairro))}</p>
-      <p>${esc(L(a.resumo))}</p>
+      <p class="resumo">${realcar(L(a.resumo))}</p>
       ${a.plano ? `<p class="plano"><strong>${T.plano}</strong> ${esc(L(a.plano))}</p>` : ""}
-      ${a.eventos.length ? `<h3>${T.eventos}</h3><ul class="eventos">${a.eventos.map((e) => `<li>${esc(L(e))}</li>`).join("")}</ul>` : ""}
+      ${a.eventos.length ? `<h3>${T.eventos}</h3><ol class="eventos linha-tempo">${a.eventos.map((e) => `<li>${quebrarEvento(L(e))}</li>`).join("")}</ol>` : ""}
       ${a.destaque ? `<p><a class="botao-cenarios" href="#cenarios">${T.cenarios} ↓</a></p>` : ""}
       <h3>${T.opcoes}</h3>
       ${opcoes}

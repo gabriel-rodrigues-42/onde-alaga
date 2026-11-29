@@ -11,8 +11,24 @@ html { scroll-padding-top: 72px; }
   padding: var(--espaco-2) var(--espaco-4); background: var(--creme-vidro); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--azul-claro);
 }
-.marca { display: inline-flex; align-items: center; gap: var(--espaco-2); font-weight: 900; font-size: var(--tamanho-3); color: var(--azul); text-decoration: none; min-height: 44px; }
-.marca svg { width: 28px; height: 28px; }
+.marca { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; font-size: var(--tamanho-3); color: var(--azul); text-decoration: none; min-height: 44px; }
+.logo { width: 40px; height: 40px; flex: none; overflow: visible; }
+.logo-pino { stroke: var(--verde); }
+.logo-casa { stroke: var(--azul); }
+.logo-agua { stroke: var(--azul-medio); }
+.logo-gotas { fill: var(--amarelo-escuro); }
+.marca-nome { white-space: nowrap; letter-spacing: -.01em; }
+.marca-destaque { background: linear-gradient(transparent 58%, var(--amarelo) 58%, var(--amarelo) 92%, transparent 92%); padding: 0 1px; }
+/* Ao tocar no logo, a água sobe e desce e as gotas caem (sem animação com movimento reduzido). */
+@media (prefers-reduced-motion: no-preference) {
+  .logo g, .logo path { transform-box: fill-box; }
+  .marca:hover .logo-agua, .logo[data-anima] .logo-agua { animation: logo-onda .9s ease-in-out; }
+  .marca:hover .logo-gotas path, .logo[data-anima] .logo-gotas path { animation: logo-gota .6s ease-in backwards; }
+  .marca:hover .logo-gotas path:nth-child(2), .logo[data-anima] .logo-gotas path:nth-child(2) { animation-delay: .15s; }
+  .marca:hover .logo-gotas path:nth-child(3), .logo[data-anima] .logo-gotas path:nth-child(3) { animation-delay: .3s; }
+}
+@keyframes logo-onda { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-4px); } }
+@keyframes logo-gota { 0% { transform: translateY(-6px); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(0); } }
 .cabecalho nav { display: flex; gap: var(--espaco-1); }
 .cabecalho nav a { font-size: var(--tamanho-2); padding: var(--espaco-2); border-radius: var(--forma-pilula); min-height: 44px; display: inline-flex; align-items: center; }
 .cabecalho nav a:hover { background: var(--azul-claro); }
@@ -26,14 +42,18 @@ main { padding-top: var(--espaco-5); }
 .busca { margin: 0 auto var(--espaco-5); }
 .busca h2 { margin: 0 0 var(--espaco-3); font-size: var(--tamanho-4); }
 .form-busca label { display: block; font-weight: var(--peso-forte); color: var(--azul); margin-bottom: var(--espaco-1); }
-.linha-busca { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
+/* Celular: o campo ocupa a linha inteira; Buscar e localização ficam embaixo, lado a lado. */
+.linha-busca { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
+.linha-busca input { grid-column: 1 / -1; }
+@media (min-width: 720px) { .linha-busca { grid-template-columns: 1fr auto auto; } .linha-busca input { grid-column: auto; } }
 .linha-busca input {
-  flex: 1; min-width: 0; font: inherit; font-size: var(--tamanho-campo); padding: 12px 16px; min-height: 48px;
+  min-width: 0; width: 100%; box-sizing: border-box; font: inherit; font-size: var(--tamanho-campo); padding: 12px 16px; min-height: 48px;
   border: 2px solid var(--azul-claro); border-radius: var(--forma-pilula); background-color: var(--creme); color: var(--texto);
 }
 .linha-busca input:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
-.linha-busca .botao { flex: none; min-height: 48px; }
-.form-busca .botao.secundario { min-height: 44px; }
+.linha-busca .botao { min-height: 48px; padding-inline: 18px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.linha-busca .botao svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 719px) { .so-largo { display: none; } }
 .resultados-busca:empty { display: none; }
 .resultados-busca { margin-top: var(--espaco-3); }
 .opcoes-busca { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--espaco-2); }
@@ -152,3 +172,20 @@ main { padding-top: var(--espaco-5); }
 .escada strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
 .escada .etapa { display: inline-block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); }
 .escada li.feito .etapa { color: var(--verde-escuro); }
+/* Atalhos para quem não conhece a cidade */
+.atalhos p { margin: 0 0 var(--espaco-2); font-weight: var(--peso-forte); color: var(--azul); font-size: var(--tamanho-2); }
+.atalhos .chips { list-style: none; padding: 0; margin: 0 0 var(--espaco-3); display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.atalhos .chip { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Ficha do ponto: partes com ícone e números em destaque */
+.ficha .resumo strong, .opcao-oque strong, .opcao-partes strong:not(.rotulo), .linha-tempo strong { color: var(--azul); }
+.opcao-partes { list-style: none; padding: 0; margin: 0 0 var(--espaco-3); display: grid; gap: var(--espaco-2); }
+.opcao-partes li { display: grid; grid-template-columns: 32px 1fr; gap: var(--espaco-2); align-items: start; background: var(--branco); border-radius: var(--forma-opcao); padding: var(--espaco-2) var(--espaco-3); }
+.opcao-partes .icone { width: 32px; height: 32px; padding: 6px; box-sizing: border-box; border-radius: 50%; background: var(--verde-claro); color: var(--verde-escuro); }
+.opcao-partes .rotulo { display: block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--verde-escuro); text-transform: uppercase; letter-spacing: .05em; }
+.opcao-oque { font-size: var(--tamanho-2); }
+.linha-tempo { list-style: none; padding: 0 0 0 var(--espaco-4); margin: 0 0 var(--espaco-3); border-left: 3px solid var(--azul-claro); display: grid; gap: var(--espaco-3); }
+.linha-tempo li { position: relative; display: grid; gap: 2px; }
+.linha-tempo li::before { content: ""; position: absolute; left: calc(-1 * var(--espaco-4) - 8px); top: 4px; width: 13px; height: 13px; border-radius: 50%; background: var(--livre-coral); border: 2px solid var(--branco); }
+.evento-data { font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+@media (max-width: 379px) { .linha-busca { grid-template-columns: 1fr; } }
