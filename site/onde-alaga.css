@@ -83,7 +83,7 @@ main { padding-top: var(--espaco-5); }
 .grafico-chuva .alvo { fill: transparent; cursor: pointer; }
 .grafico-chuva .hora:focus { outline: none; }
 .grafico-chuva .hora.ativa .alvo { fill: var(--azul-claro); opacity: .5; }
-.grafico-chuva .limite { stroke: var(--vermelho-fundo); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.grafico-chuva .limite { stroke: var(--texto); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .grafico-chuva .limite-rotulo { font-size: 10px; fill: var(--texto); font-weight: var(--peso-forte); font-family: var(--fonte); }
 .grafico-chuva .dica {
   position: absolute; top: -8px; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;

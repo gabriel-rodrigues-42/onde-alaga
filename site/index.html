@@ -58,7 +58,7 @@
       tooldescription="Busca um endereço, rua ou bairro de Goiânia e região e mostra no mapa se a área fica em fundo de vale, os pontos de alagamento conhecidos por perto e a chuva prevista.">
       <label for="campo-busca">CEP, rua ou bairro</label>
       <div class="linha-busca">
-        <input id="campo-busca" name="q" type="search" autocomplete="postal-code" placeholder="Ex.: 74083-010 ou Av. 90, Setor Sul" required minlength="3" inputmode="text"
+        <input id="campo-busca" name="q" type="search" autocomplete="postal-code" placeholder="Ex.: 74083-010" required minlength="3" inputmode="text"
           toolparamdescription="CEP, endereço, rua ou bairro em Goiânia ou numa cidade vizinha. Exemplo: 74083-010 ou Av. 90, Setor Sul">
         <button type="submit" class="botao">Buscar</button>
       </div>
@@ -142,7 +142,7 @@
     <ol class="fluxo">
       <li><span class="n">1</span><div><strong>Pontos que alagam</strong>Os 10 piores pontos e as 33 áreas de risco da Defesa Civil, mais os temporais noticiados com data. Cada ponto tem uma ficha com o que aconteceu, o que dá para fazer, quanto custa e quem já fez.</div></li>
       <li><span class="n">2</span><div><strong>Terreno</strong>O Copernicus GLO-30, um modelo de altura do terreno com pontos a cada 30 metros, aberto e gratuito (<a href="https://registry.opendata.aws/copernicus-dem/">Agência Espacial Europeia</a>). Ele mede a superfície, então prédios e árvores somam altura.</div></li>
-      <li><span class="n">3</span><div><strong>Altura acima do córrego</strong>Para cada ponto, o script calcula quantos metros ele fica acima do córrego mais próximo do OpenStreetMap. Os técnicos chamam isso de HAND. Até 2 metros é fundo de vale: a água chega primeiro. De 2 a 5 metros é beira de vale.</div></li>
+      <li><span class="n">3</span><div><strong>Altura acima do córrego (só contexto)</strong>Para cada ponto, o script calcula quantos metros ele fica acima do córrego mais próximo do OpenStreetMap. Os técnicos chamam isso de HAND. Até 2 metros é fundo de vale: a água chega primeiro. De 2 a 5 metros é beira de vale.</div></li>
       <li><span class="n">4</span><div><strong>Quem mora e quem atende perto</strong>A população dos setores do Censo 2022 (IBGE) e as unidades de saúde do cadastro oficial CNES (Ministério da Saúde) são medidas num raio de 500 metros de cada ponto que já alagou. As escolas vêm do OpenStreetMap, porque o catálogo do INEP não abre para robôs.</div></li>
       <li><span class="n">5</span><div><strong>Chuva prevista</strong>A previsão hora a hora vem do Open-Meteo, direto no navegador, e pode virar a chuva do simulador da Marginal.</div></li>
     </ol>
