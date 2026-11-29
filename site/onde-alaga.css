@@ -256,3 +256,38 @@ main { padding-top: var(--espaco-5); }
 @media (min-width: 600px) { .casos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .casos { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; } }
 .quem-ganha .cartao { font-size: var(--tamanho-2); line-height: 1.45; }
+
+/* Roteiro guiado interativo no mapa (4 passos) e mídia leve progressiva (Google Flow) */
+.barra-tour {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2) var(--espaco-3);
+  margin: 0 0 var(--espaco-3);
+}
+.botao-tour { min-height: 44px; white-space: nowrap; }
+.barra-tour-dica { font-size: var(--tamanho-1); color: var(--texto-suave); max-width: 58ch; line-height: 1.4; }
+.tour-painel {
+  margin: 0 0 var(--espaco-3); padding: var(--espaco-3) var(--espaco-4);
+  border: 2px solid var(--azul); background: var(--creme);
+}
+.tour-topo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); margin-bottom: var(--espaco-2); }
+.tour-etapa {
+  font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--verde-escuro);
+  background: var(--verde-claro); padding: 4px 10px; border-radius: var(--forma-selo);
+}
+.tour-pontos { display: flex; gap: 6px; margin-left: auto; }
+.tour-ponto {
+  width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--azul-claro);
+  background: var(--branco); color: var(--azul); font: inherit; font-size: var(--tamanho-1);
+  font-weight: var(--peso-forte); cursor: pointer; display: grid; place-items: center;
+}
+.tour-ponto[aria-current="step"] { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+.tour-fechar {
+  border: 0; background: transparent; color: var(--texto-suave); font: inherit; font-size: var(--tamanho-1);
+  font-weight: var(--peso-forte); cursor: pointer; padding: 6px 8px; min-height: 36px; border-radius: var(--forma-opcao);
+}
+.tour-fechar:hover { background: var(--azul-claro); color: var(--azul); }
+.tour-titulo { margin: 0 0 var(--espaco-1); font-size: var(--tamanho-3); color: var(--azul); line-height: 1.25; }
+.tour-texto { margin: 0 0 var(--espaco-3); font-size: var(--tamanho-2); line-height: 1.45; }
+.tour-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); justify-content: space-between; }
+.tour-acoes .botao[disabled] { opacity: .45; cursor: not-allowed; }
+.flow-midia { margin: 0 0 var(--espaco-2); border-radius: var(--forma-opcao); overflow: hidden; background: var(--areia); aspect-ratio: 16 / 9; }
+.flow-midia video, .flow-midia img { display: block; width: 100%; height: 100%; object-fit: cover; }

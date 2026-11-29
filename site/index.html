@@ -29,6 +29,7 @@
 <script src="mapa.js" defer></script>
 <script src="regiao.js" defer></script>
 <script src="chuva.js" defer></script>
+<script src="tour.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#mapa">Pular para o mapa</a>
@@ -84,7 +85,12 @@
     <p class="fontes">O CEP vai direto do seu navegador para o ViaCEP e o OpenStreetMap, só para achar o ponto no mapa. Nada fica guardado aqui. O resultado vale para a região, não para um imóvel.</p>
   </section>
 
-  <section class="bloco-mapa" aria-label="Mapa dos alagamentos de Goiânia e região">
+  <section id="bloco-mapa" class="bloco-mapa" aria-label="Mapa dos alagamentos de Goiânia e região">
+    <div class="barra-tour">
+      <button type="button" id="abrir-tour" class="botao secundario botao-tour" aria-expanded="false" aria-controls="tour-painel">Fazer tour guiado no mapa (4 passos)</button>
+      <span class="barra-tour-dica">Veja em 1 minuto os 81 mil moradores, a Marginal Botafogo, por que o satélite de 30 m falha e o simulador.</span>
+    </div>
+    <section id="tour-painel" class="tour-painel cartao" aria-live="polite" aria-label="Roteiro guiado" hidden></section>
     <div class="chips" role="group" aria-label="Camadas do mapa">
       <button type="button" class="chip" data-camada="pontos" aria-pressed="true"><span class="bola" style="background: var(--livre-coral)"></span>Pontos de alagamento</button>
       <button type="button" class="chip" data-camada="risco" aria-pressed="true"><span class="bola" style="background: var(--livre-roxo)"></span>Áreas de risco</button>
@@ -143,12 +149,12 @@
 
   <h2>Quem já fez</h2>
   <div class="casos">
-    <div class="cartao caso" data-resultado="certo"><p class="caso-selo">Deu certo</p><h3>Seul <small>Coreia do Sul</small></h3><p class="caso-numero"><strong>5,6 km</strong> de via elevada derrubada</p><p>Derrubou uma via elevada de 5,6 km, com 169 mil carros por dia, e abriu o córrego Cheonggyecheon (2003–2005). O uso de ônibus subiu 15,1% até 2008.</p><p class="fontes"><a href="https://landscapeperformance.org/case-study-briefs/cheonggyecheon-stream-restoration">Landscape Architecture Foundation</a></p></div>
-    <div class="cartao caso" data-resultado="certo"><p class="caso-selo">Deu certo</p><h3>Cingapura</h3><p class="caso-numero"><strong>62 ha</strong> de parque no lugar do canal</p><p>Um canal de concreto de 2,7 km virou um rio de 3,2 km num parque de 62 hectares, por €&nbsp;39 milhões (2009–2012).</p><p class="fontes"><a href="https://www.c40.org/wp-content/static/other_uploads/images/1963_AD-Ref_Singapore_Bishan-Park.original.pdf?1538133801=">C40</a></p></div>
-    <div class="cartao caso" data-resultado="certo"><p class="caso-selo">Deu certo</p><h3>Copenhague <small>Dinamarca</small></h3><p class="caso-numero"><strong>45%</strong> mais barato que só com tubos</p><p>Depois do temporal de 2011, escolheu guardar água em ruas e parques. Custou 11 bilhões de coroas, contra 20 bilhões só com tubos (2015).</p><p class="fontes"><a href="https://climate-adapt.eea.europa.eu/en/metadata/case-studies/the-economics-of-managing-heavy-rains-and-stormwater-in-copenhagen-2013-the-cloudburst-management-plan/">Climate-ADAPT</a></p></div>
-    <div class="cartao caso" data-resultado="andamento"><p class="caso-selo">Em andamento</p><h3>Belo Horizonte</h3><p class="caso-numero"><strong>US$&nbsp;204 mi</strong> do BID para a 2ª etapa</p><p>Decidiu não canalizar mais córregos e fez parques lineares com bacias. A segunda etapa tem US$&nbsp;204 milhões do BID (2026).</p><p class="fontes"><a href="https://prefeitura.pbh.gov.br/noticias/bh-tera-mais-recursos-para-investir-em-programa-de-recuperacao-ambiental">Prefeitura de BH, 2026</a></p></div>
-    <div class="cartao caso" data-resultado="licao"><p class="caso-selo">Lição</p><h3>Zhengzhou <small>China</small></h3><p class="caso-numero"><strong>200 mm</strong> em uma hora, em 2021</p><p>Era cidade esponja e alagou em 2021, com mais de 200 mm em uma hora. O alerta não tinha poder de fechar metrô e túneis.</p><p class="fontes"><a href="https://www.caixinglobal.com/2021-07-27/cover-story-how-historic-rainfall-overwhelmed-zhengzhou-101745293.html">Caixin, 2021</a></p></div>
-    <div class="cartao caso" data-resultado="licao"><p class="caso-selo">Lição</p><h3>Porto Alegre</h3><p class="caso-numero"><strong>19 de 23</strong> casas de bombas paradas</p><p>Em maio de 2024, a cidade alagou com o Guaíba abaixo da cota de projeto. No pico, 19 de 23 casas de bombas estavam paradas.</p><p class="fontes"><a href="https://agenciabrasil.ebc.com.br/geral/noticia/2024-05/inundacao-em-porto-alegre-foi-falta-de-manutencao-dizem-especialistas">Agência Brasil, 2024</a></p></div>
+    <div class="cartao caso" data-resultado="certo" data-flow-slot="seul"><p class="caso-selo">Deu certo</p><h3>Seul <small>Coreia do Sul</small></h3><p class="caso-numero"><strong>5,6 km</strong> de via elevada derrubada</p><p>Derrubou uma via elevada de 5,6 km, com 169 mil carros por dia, e abriu o córrego Cheonggyecheon (2003–2005). O uso de ônibus subiu 15,1% até 2008.</p><p class="fontes"><a href="https://landscapeperformance.org/case-study-briefs/cheonggyecheon-stream-restoration">Landscape Architecture Foundation</a></p></div>
+    <div class="cartao caso" data-resultado="certo" data-flow-slot="cingapura"><p class="caso-selo">Deu certo</p><h3>Cingapura</h3><p class="caso-numero"><strong>62 ha</strong> de parque no lugar do canal</p><p>Um canal de concreto de 2,7 km virou um rio de 3,2 km num parque de 62 hectares, por €&nbsp;39 milhões (2009–2012).</p><p class="fontes"><a href="https://www.c40.org/wp-content/static/other_uploads/images/1963_AD-Ref_Singapore_Bishan-Park.original.pdf?1538133801=">C40</a></p></div>
+    <div class="cartao caso" data-resultado="certo" data-flow-slot="copenhague"><p class="caso-selo">Deu certo</p><h3>Copenhague <small>Dinamarca</small></h3><p class="caso-numero"><strong>45%</strong> mais barato que só com tubos</p><p>Depois do temporal de 2011, escolheu guardar água em ruas e parques. Custou 11 bilhões de coroas, contra 20 bilhões só com tubos (2015).</p><p class="fontes"><a href="https://climate-adapt.eea.europa.eu/en/metadata/case-studies/the-economics-of-managing-heavy-rains-and-stormwater-in-copenhagen-2013-the-cloudburst-management-plan/">Climate-ADAPT</a></p></div>
+    <div class="cartao caso" data-resultado="andamento" data-flow-slot="bh"><p class="caso-selo">Em andamento</p><h3>Belo Horizonte</h3><p class="caso-numero"><strong>US$&nbsp;204 mi</strong> do BID para a 2ª etapa</p><p>Decidiu não canalizar mais córregos e fez parques lineares com bacias. A segunda etapa tem US$&nbsp;204 milhões do BID (2026).</p><p class="fontes"><a href="https://prefeitura.pbh.gov.br/noticias/bh-tera-mais-recursos-para-investir-em-programa-de-recuperacao-ambiental">Prefeitura de BH, 2026</a></p></div>
+    <div class="cartao caso" data-resultado="licao" data-flow-slot="zhengzhou"><p class="caso-selo">Lição</p><h3>Zhengzhou <small>China</small></h3><p class="caso-numero"><strong>200 mm</strong> em uma hora, em 2021</p><p>Era cidade esponja e alagou em 2021, com mais de 200 mm em uma hora. O alerta não tinha poder de fechar metrô e túneis.</p><p class="fontes"><a href="https://www.caixinglobal.com/2021-07-27/cover-story-how-historic-rainfall-overwhelmed-zhengzhou-101745293.html">Caixin, 2021</a></p></div>
+    <div class="cartao caso" data-resultado="licao" data-flow-slot="porto-alegre"><p class="caso-selo">Lição</p><h3>Porto Alegre</h3><p class="caso-numero"><strong>19 de 23</strong> casas de bombas paradas</p><p>Em maio de 2024, a cidade alagou com o Guaíba abaixo da cota de projeto. No pico, 19 de 23 casas de bombas estavam paradas.</p><p class="fontes"><a href="https://agenciabrasil.ebc.com.br/geral/noticia/2024-05/inundacao-em-porto-alegre-foi-falta-de-manutencao-dizem-especialistas">Agência Brasil, 2024</a></p></div>
   </div>
   <p>Guardar água na superfície sai mais barato que tubo quando há espaço público. O corredor do Botafogo é quase todo público: o leito, as pistas e oito parques.</p>
 
