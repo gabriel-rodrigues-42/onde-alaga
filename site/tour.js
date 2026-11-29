@@ -149,4 +149,45 @@
       });
     })
     .catch(() => {});
+
+  // ---------- 3. Player de vídeo no próprio site (<dialog> com youtube-nocookie) ----------
+  let janelaVideo, telaVideo, linkFora;
+  function abrirVideo(id, urlOriginal) {
+    if (!janelaVideo) {
+      janelaVideo = document.createElement("dialog");
+      janelaVideo.className = "video-curto-janela";
+      janelaVideo.setAttribute("aria-label", "Vídeo de demonstração no YouTube");
+      janelaVideo.innerHTML =
+        '<div class="caixa"><div class="tela widescreen"></div><div class="acoes">' +
+        '<button type="button" class="fechar">Fechar vídeo</button>' +
+        '<a class="fora" rel="noopener" target="_blank">Abrir no YouTube</a></div></div>';
+      telaVideo = janelaVideo.querySelector(".tela");
+      linkFora = janelaVideo.querySelector(".fora");
+      janelaVideo.querySelector(".fechar").addEventListener("click", () => janelaVideo.close());
+      janelaVideo.addEventListener("click", (e) => {
+        if (e.target === janelaVideo) janelaVideo.close();
+      });
+      janelaVideo.addEventListener("close", () => {
+        telaVideo.replaceChildren();
+      });
+      document.body.append(janelaVideo);
+    }
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0`;
+    iframe.title = "Demonstração do Onde alaga?";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    telaVideo.replaceChildren(iframe);
+    linkFora.href = urlOriginal;
+    janelaVideo.showModal();
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a.video-curto[data-video-id]");
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    if (typeof HTMLDialogElement !== "function") return;
+    e.preventDefault();
+    abrirVideo(link.dataset.videoId, link.href);
+  });
 })();

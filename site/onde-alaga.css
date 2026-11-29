@@ -291,3 +291,46 @@ main { padding-top: var(--espaco-5); }
 .tour-acoes .botao[disabled] { opacity: .45; cursor: not-allowed; }
 .flow-midia { margin: 0 0 var(--espaco-2); border-radius: var(--forma-opcao); overflow: hidden; background: var(--areia); aspect-ratio: 16 / 9; }
 .flow-midia video, .flow-midia img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Cartão CTA de vídeo e modal nativo (<dialog>) com player youtube-nocookie */
+.video-curto {
+  display: flex; align-items: center; gap: var(--espaco-3);
+  margin: 0 auto var(--espaco-4); padding: var(--espaco-3) var(--espaco-4);
+  background: var(--amarelo-claro); border-radius: var(--forma-cartao);
+  color: var(--texto); text-decoration: none; box-shadow: var(--sombra-cartao);
+}
+.video-curto:hover strong { text-decoration: underline; }
+.video-curto:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.video-curto .play {
+  flex: none; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--verde-fundo); color: var(--branco); display: grid; place-items: center;
+}
+.video-curto .play svg { width: 20px; height: 20px; fill: currentColor; margin-left: 3px; }
+.video-curto strong { display: block; color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
+.video-curto span.suave { display: block; font-size: var(--tamanho-2); color: var(--texto-suave); }
+
+.video-curto-janela {
+  padding: 0; border: 0; background: transparent;
+  max-width: 100vw; max-height: 100dvh; overflow: visible;
+}
+.video-curto-janela::backdrop { background: color-mix(in srgb, var(--texto) 92%, transparent); }
+.video-curto-janela .caixa { display: grid; gap: var(--espaco-3); justify-items: center; }
+.video-curto-janela .tela.widescreen {
+  width: min(94vw, calc((100dvh - 140px) * 16 / 9), 960px);
+  aspect-ratio: 16 / 9; border-radius: var(--forma-opcao);
+  overflow: hidden; background: var(--texto);
+}
+.video-curto-janela iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video-curto-janela .acoes {
+  display: flex; flex-wrap: wrap; gap: var(--espaco-3);
+  justify-content: center; align-items: center; padding-inline: var(--espaco-4);
+}
+.video-curto-janela .fechar {
+  font: inherit; font-weight: var(--peso-forte); font-size: var(--tamanho-2);
+  min-height: 44px; padding: var(--espaco-2) var(--espaco-4);
+  border: 0; border-radius: var(--forma-pilula); cursor: pointer;
+  background: var(--creme); color: var(--texto);
+}
+.video-curto-janela .fechar:focus-visible,
+.video-curto-janela .fora:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+.video-curto-janela .fora { color: var(--creme); font-size: var(--tamanho-2); }
