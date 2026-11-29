@@ -1,0 +1,32 @@
+{
+ "data": "2026-11-29",
+ "fonte": "OpenStreetMap (ODbL) e triagem de terreno própria (Copernicus GLO-30)",
+ "regiao": {
+  "total": {
+   "escola": 231,
+   "saude": 264
+  },
+  "fundo": {
+   "escola": 4,
+   "saude": 4
+  },
+  "beira": {
+   "escola": 0,
+   "saude": 1
+  }
+ },
+ "goiania": {
+  "total": {
+   "escola": 188,
+   "saude": 236
+  },
+  "fundo": {
+   "escola": 4,
+   "saude": 4
+  },
+  "beira": {
+   "escola": 0,
+   "saude": 1
+  }
+ }
+}
