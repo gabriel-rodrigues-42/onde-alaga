@@ -18,6 +18,6 @@ np.save('/tmp/acc.npy',np.asarray(acc)); np.save('/tmp/fill.npy',np.asarray(floo
 for thr_km2 in (0.25,1.0):
     streams=acc>=(thr_km2*1e6/cell)
     hand=g.compute_hand(fd,r,streams)
-    np.save(f'hand_{thr_km2}.npy',np.asarray(hand))
+    np.save(f'/tmp/hand_{thr_km2}.npy',np.asarray(hand))
 json.dump({'a':tr.a,'c':tr.c,'e':tr.e,'f':tr.f},open('/tmp/tr.json','w'))
 print('ok',dem.shape)
