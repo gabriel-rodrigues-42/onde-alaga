@@ -48,6 +48,11 @@ jobs:
       - name: Unidades de saúde (CNES) e escolas perto dos pontos
         run: python3 scripts/exposicao.py 2>&1 | tee -a dados.log
 
+      - name: Outras cidades (prova de que o método roda fora de Goiânia)
+        run: |
+          python3 scripts/outra_cidade.py anapolis "Anápolis" 5201108 GO 2>&1 | tee -a dados.log
+          python3 scripts/outra_cidade.py porto-alegre "Porto Alegre" 4314902 RS 2>&1 | tee -a dados.log
+
       - name: Resumo
         run: |
           echo '```' >> "$GITHUB_STEP_SUMMARY"
