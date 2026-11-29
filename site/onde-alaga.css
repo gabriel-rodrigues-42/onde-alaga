@@ -163,15 +163,38 @@ main { padding-top: var(--espaco-5); }
 @media (min-width: 600px) { .numeros-brasil { grid-template-columns: repeat(2, 1fr); } }
 .quem-ganha { list-style: none; padding: 0; margin: 0 0 var(--espaco-4); display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .quem-ganha strong { display: block; color: var(--azul); font-size: var(--tamanho-3); margin-bottom: var(--espaco-1); }
-.escada { list-style: none; padding: 0; margin: 0 0 var(--espaco-4); display: grid; gap: var(--espaco-3); counter-reset: none; }
-.escada li { position: relative; background: var(--branco); border-radius: var(--forma-opcao); padding: var(--espaco-3) var(--espaco-4) var(--espaco-3) 48px; box-shadow: var(--sombra-cartao); }
-.escada li::before { content: ""; position: absolute; left: 16px; top: 18px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--azul-medio); background: var(--branco); }
-.escada li:not(:last-child)::after { content: ""; position: absolute; left: 22px; top: 40px; bottom: calc(-1 * var(--espaco-3) - 18px); border-left: 3px dotted var(--azul-medio); }
-.escada li.feito::before { background: var(--verde-fundo); border-color: var(--verde-fundo); }
-.escada .etapa + strong { margin-top: 2px; }
-.escada strong { display: block; color: var(--azul); font-size: var(--tamanho-3); }
-.escada .etapa { display: inline-block; font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); }
+/* Do bairro ao país: trilho à esquerda com um marco por etapa e uma linha contínua entre os marcos;
+   cada etapa é um acordeão aberto, que a pessoa pode fechar. */
+.escada { --marco: 32px; --vao: var(--espaco-3); list-style: none; padding: 0; margin: 0 0 var(--espaco-4); display: grid; gap: var(--vao); }
+.escada li { position: relative; padding-left: calc(var(--marco) + var(--espaco-3)); }
+.escada li:not(:last-child)::before {
+  content: ""; position: absolute; left: calc(var(--marco) / 2 - 1.5px); width: 3px;
+  top: calc(var(--espaco-3) + var(--marco) / 2); bottom: calc(-1 * var(--vao) - var(--espaco-3) - var(--marco) / 2);
+  background: var(--azul-claro); border-radius: 2px;
+}
+.escada li.feito:not(:last-child)::before { background: linear-gradient(var(--verde), var(--azul-medio)); }
+.escada-marco {
+  position: absolute; left: 0; top: var(--espaco-3); z-index: 1; width: var(--marco); height: var(--marco); border-radius: 50%;
+  display: grid; place-items: center; font-weight: var(--peso-forte); font-size: var(--tamanho-2); line-height: 1;
+  background: var(--branco); color: var(--azul); border: 3px solid var(--azul-medio); box-sizing: border-box;
+}
+.escada li.feito .escada-marco { background: var(--verde-fundo); border-color: var(--verde-fundo); color: var(--branco); }
+.escada details { background: var(--branco); border-radius: var(--forma-opcao); box-shadow: var(--sombra-cartao); }
+.escada summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; column-gap: var(--espaco-3); align-items: center;
+  padding: var(--espaco-3) var(--espaco-4); min-height: var(--marco);
+}
+.escada summary::-webkit-details-marker { display: none; }
+.escada summary::after {
+  content: "+"; grid-column: 2; grid-row: 1 / span 2; width: 28px; height: 28px; display: grid; place-items: center;
+  background: var(--amarelo); color: var(--azul); border-radius: var(--forma-bolha-1); font-weight: var(--peso-forte);
+}
+.escada details[open] summary::after { content: "−"; }
+.escada summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: var(--forma-opcao); }
+.escada .etapa { font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
 .escada li.feito .etapa { color: var(--verde-escuro); }
+.escada strong { color: var(--azul); font-size: var(--tamanho-3); line-height: 1.25; }
+.escada details p { margin: 0; padding: 0 var(--espaco-4) var(--espaco-3); border-top: 1px dashed var(--azul-claro); padding-top: var(--espaco-3); }
 /* Atalhos para quem não conhece a cidade */
 .atalhos p { margin: 0 0 var(--espaco-2); font-weight: var(--peso-forte); color: var(--azul); font-size: var(--tamanho-2); }
 /* Atalhos: grade alinhada, 2 colunas no celular (3 linhas) e 3 no computador (2 linhas). */
@@ -195,3 +218,43 @@ main { padding-top: var(--espaco-5); }
 @media (max-width: 379px) { .linha-busca { grid-template-columns: 1fr; } }
 .busca:has(.sem-local) #atalhos { display: none; }
 @media (max-width: 719px) { .atalhos .chip, .sem-local .chip { padding: 8px 10px; gap: 6px; } }
+
+/* Cartões de número: ícone e rótulo em cima, número grande, texto curto, medidor e fonte no rodapé. */
+.numeros .cartao.numero { display: flex; flex-direction: column; border-top: 6px solid var(--cor-cartao, var(--azul-medio)); padding: var(--espaco-4); }
+.numero[data-cor="coral"] { --cor-cartao: var(--livre-coral); }
+.numero[data-cor="roxo"] { --cor-cartao: var(--livre-roxo); }
+.numero[data-cor="azul"] { --cor-cartao: var(--azul-medio); }
+.numero[data-cor="verde"] { --cor-cartao: var(--verde); }
+.numero[data-cor="amarelo"] { --cor-cartao: var(--amarelo-escuro); }
+.numero-topo { display: flex; align-items: center; gap: var(--espaco-2); margin: 0 0 var(--espaco-2); font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; color: var(--azul); }
+.numero-icone { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--azul-claro); color: var(--azul); }
+.numero-icone svg { width: 18px; height: 18px; }
+.numeros .numero strong { white-space: nowrap; font-size: clamp(2rem, 1.4rem + 2vw, 2.6rem); color: var(--azul); line-height: 1.05; margin: 0 0 var(--espaco-1); }
+.numero-texto { margin: 0; color: var(--texto); line-height: 1.45; }
+/* A fonte fica no pé do cartão, alinhada entre os cartões da mesma linha. */
+.numeros .numero .fontes { margin: auto 0 0; padding-top: var(--espaco-2); border-top: 1px dashed var(--azul-claro); }
+.numero-texto, .numero .medidor-legenda, .numero .comparar { margin-bottom: var(--espaco-3); }
+.medidor { height: 10px; border-radius: var(--forma-pilula); background: var(--azul-claro); margin: var(--espaco-3) 0 var(--espaco-1); overflow: hidden; }
+.medidor span { display: block; height: 100%; width: var(--p); border-radius: inherit; background: var(--cor-cartao, var(--azul-medio)); }
+.medidor-legenda { margin: 0; font-size: var(--tamanho-1); color: var(--texto-suave); }
+.comparar { display: grid; gap: 6px; margin-top: var(--espaco-3); }
+.comparar span { display: block; width: var(--p); min-width: max-content; padding: 2px 8px; border-radius: var(--forma-pilula); background: var(--livre-coral-claro); font-size: var(--tamanho-1); font-weight: var(--peso-forte); color: var(--azul); }
+.comparar span:last-child { background: var(--livre-coral); color: var(--azul); }
+
+/* Quem já fez: selo do resultado, cidade e o número que resume o caso. */
+.casos .caso { display: flex; flex-direction: column; border-top: 6px solid var(--cor-caso, var(--verde)); }
+.caso[data-resultado="certo"] { --cor-caso: var(--verde); --fundo-selo: var(--verde-claro); --texto-selo: var(--verde-escuro); }
+.caso[data-resultado="andamento"] { --cor-caso: var(--azul-medio); --fundo-selo: var(--azul-claro); --texto-selo: var(--azul); }
+.caso[data-resultado="licao"] { --cor-caso: var(--livre-coral); --fundo-selo: var(--livre-coral-claro); --texto-selo: var(--azul); }
+.caso-selo { align-self: flex-start; margin: 0 0 var(--espaco-2); padding: 3px 10px; border-radius: var(--forma-pilula); background: var(--fundo-selo); color: var(--texto-selo); font-size: var(--tamanho-1); font-weight: var(--peso-forte); text-transform: uppercase; letter-spacing: .05em; }
+.casos .caso h3 { margin: 0 0 var(--espaco-2); }
+.caso h3 small { display: block; font-size: var(--tamanho-2); font-weight: normal; color: var(--texto-suave); }
+.caso-numero { margin: 0 0 var(--espaco-2); color: var(--texto-suave); font-size: var(--tamanho-2); }
+.caso-numero strong { display: block; font-size: var(--tamanho-5); color: var(--azul); line-height: 1.1; white-space: nowrap; }
+.casos .caso .fontes { margin-top: auto; padding-top: var(--espaco-2); border-top: 1px dashed var(--azul-claro); }
+/* Quatro cartões de número em 2×2, para o número grande caber sem quebrar. */
+.numeros:has(.numero) { grid-template-columns: 1fr; }
+@media (min-width: 600px) { .numeros:has(.numero) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Seis casos: 2 colunas no tablet e 3 no computador, sem linha pela metade. */
+@media (min-width: 600px) { .casos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .casos { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; } }
